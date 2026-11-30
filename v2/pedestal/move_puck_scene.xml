@@ -24,7 +24,7 @@ puck can be pushed to a goal with the closed gripper, or grasped and placed
   <compiler meshdir="../assets" angle="radian"/>
 
   <statistic center="0 0 0.6" extent="1.1" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
 
   <visual>
     <map znear="0.0185454545454545" /> <!-- Near clip: 20.4 mm -->

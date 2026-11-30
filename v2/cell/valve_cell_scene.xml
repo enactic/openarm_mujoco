@@ -23,7 +23,7 @@ The cell provides floor, lights, cameras and the
 <mujoco model="openarm_v20_valve_cell">
   <compiler angle="radian"/>
 
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3"/>
 
   <default>
     <default class="fixture">

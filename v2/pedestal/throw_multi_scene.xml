@@ -25,7 +25,7 @@ cell table. The "throw_ready" keyframe is a wind-up-adjacent start pose.
   <compiler meshdir="../assets" angle="radian"/>
 
   <statistic center="0.4 -0.1 0.5" extent="1.4" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
 
   <visual>
     <map znear="0.0145714285714286" /> <!-- Near clip: 20.4 mm -->

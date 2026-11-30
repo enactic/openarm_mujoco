@@ -32,7 +32,7 @@ two-ball catch.
   <compiler meshdir="../assets" angle="radian"/>
 
   <statistic center="0.3 -0.2 0.9" extent="1.4" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3"/>
 
   <visual>
     <map znear="0.0145714285714286" /> <!-- Near clip: 20.4 mm -->

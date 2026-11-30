@@ -24,7 +24,7 @@ it at runtime after posing the arm.
   <compiler meshdir="../assets" angle="radian"/>
 
   <statistic center="0.30 -0.05 0.60" extent="1.1" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3"/>
 
   <visual>
     <map znear="0.0185454545454545" /> <!-- Near clip: 20.4 mm -->
