@@ -239,7 +239,7 @@ export class PoseController {
       const lifterJointId = mujoco.mj_name2id(
         model,
         mujoco.mjtObj.mjOBJ_JOINT.value,
-        "openarm_lifter_joint",
+        "openarm_cell_lifter_joint",
       );
       this.lifterQposId = -1;
       if (lifterJointId >= 0) {
