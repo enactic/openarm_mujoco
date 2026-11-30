@@ -236,7 +236,7 @@ limitations under the License.
     <material name="ee_base_link_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
     <material name="b0495_pcb_mat" rgba="0.501960784 1 0.501960784 1" specular="0.0" shininess="0.0" />
     <material name="b0495_base_plate_mat" rgba="0.694117647 0.694117647 0.694117647 1" specular="0.0" shininess="0.0" />
-    <material name="b0495_lens_mat" rgba="0.694117647 0.694117647 0.694117647 1" specular="0.0" shininess="0.0" />
+    <material name="b0495_lens_mat" rgba="0.220916 0.220916 0.234795 1" specular="0.0" shininess="0.0" />
     <material name="finger_inner_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
     <material name="finger_inner_01_mat" rgba="0.5 0.5 0.5 1" specular="0.0" shininess="0.0" />
     <material name="finger_inner_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
