@@ -59,9 +59,12 @@ limitations under the License.
        cone a pinched object creeps out of the jaws under load however high the
        friction coefficients are, and impratio raises the stiffness of the
        friction constraints relative to the normal ones so a firmly held object
-       stops sliding on the pads.  <option> does not carry across <attach>, so
-       every scene repeats these settings and the integrator. -->
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+       stops sliding on the pads.  The soft friction constraints still let a
+       held object slip slowly, most when each pad touches it at one point, as
+       MuJoCo before 4.0 does for the tilted pads; the noslip iterations remove
+       that slip.  <option> does not carry across <attach>, so every scene
+       repeats these settings and the integrator. -->
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
   <asset>
     <material name="collision_material" rgba="0.8 0.2 0.2 0.5" />
     <material name="pale_silver" rgba="0.752941 0.752941 0.752941 1" specular="1.0" shininess="0.9" reflectance="0.8" />

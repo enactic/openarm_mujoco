@@ -17,7 +17,7 @@ limitations under the License.
 
 <mujoco model="openarm">
 
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
 
   <default>
     <joint stiffness="0" ref="0.0" />

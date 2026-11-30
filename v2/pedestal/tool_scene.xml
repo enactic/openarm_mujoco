@@ -24,7 +24,7 @@ even farther goal marker.
   <compiler meshdir="../assets" angle="radian"/>
 
   <statistic center="0 0 0.6" extent="1.2" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
 
   <visual>
     <map znear="0.017" /> <!-- Near clip: 20.4 mm -->

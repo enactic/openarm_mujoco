@@ -18,7 +18,7 @@ limitations under the License.
   <compiler meshdir="../assets" angle="radian"/>
 
   <statistic center="0 0 0.48" extent="1.7" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
 
   <visual>
     <map znear="0.012" /> <!-- Near clip: 20.4 mm -->

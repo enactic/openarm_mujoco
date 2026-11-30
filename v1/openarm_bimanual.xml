@@ -16,7 +16,7 @@ limitations under the License.
 -->
 
 <mujoco model="openarm">
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
 
   <default>
     <!-- <geom friction="0.0001" margin="0.0005" /> -->
