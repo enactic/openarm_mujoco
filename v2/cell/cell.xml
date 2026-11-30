@@ -69,7 +69,7 @@ limitations under the License.
     <mesh name="zed_mount_00" file="visual/zed_mount/zed_mount_00.obj" />
     <mesh name="zed_mount_01" file="visual/zed_mount/zed_mount_01.obj" />
     <material name="cell_cam_pcb_mat" rgba="0.501960784 1 0.501960784 1" specular="0.0" shininess="0.0" />
-    <material name="cell_cam_base_plate_mat" rgba="0.220916 0.220916 0.234795 1" specular="0.1175" shininess="0.175" />
+    <material name="cell_cam_base_plate_mat" rgba="0.694117647 0.694117647 0.694117647 1" specular="0.1175" shininess="0.175" />
     <material name="cell_cam_lens_mat" rgba="0.220916 0.220916 0.234795 1" specular="0.1175" shininess="0.175" />
     <material name="cell_frame_mat" rgba="0.151704 0.151704 0.171844 1" specular="0.1675" shininess="0.175" />
     <material name="cell_light_curtain_yellow_mat" rgba="0.95 0.65 0 1" specular="0.1675" shininess="0.175" />
