@@ -26,7 +26,7 @@ limitations under the License.
     </default>
     <default class="lifter">
       <joint limited="true" type="slide" damping="50" />
-      <position forcelimited="true" forcerange="-3000 3000" ctrllimited="true" />
+      <position forcelimited="true" forcerange="-2500 2500" ctrllimited="true" />
     </default>
   </default>
 
@@ -106,7 +106,7 @@ limitations under the License.
   </asset>
 
   <actuator>
-    <position name="lifter_ctrl" joint="openarm_lifter_joint" class="lifter"
+    <position name="lifter_ctrl" joint="openarm_cell_lifter_joint" class="lifter"
               kp="8000" kv="4000" ctrlrange="0 0.3"/>
   </actuator>
 
@@ -157,7 +157,7 @@ limitations under the License.
         <geom name="cell_vis_cam_lens" type="mesh" mesh="cell_cam_lens" material="cell_cam_lens_mat" class="cell_visual" />
         <camera name="camera_ceiling" pos="0 0 0.037153506075353" xyaxes="0 1 0 1 0 0" fovy="52.9" resolution="960 600" />
       </frame>
-      <body name="openarm_lifter_link" pos="0.185 0 0.34">
+      <body name="openarm_cell_lifter_link" pos="0.185 0 0.34">
         <!-- Attach first to import the shared visual and collision defaults. -->
         <attach model="bimanual" prefix="" />
         <geom name="body_lifter" type="mesh" mesh="cell_carriage" material="cell_carriage_mat" class="cell_visual" />
@@ -181,7 +181,7 @@ limitations under the License.
         </body>
         <geom name="body_lifter_col" type="box" pos="-0.00975 0 0" size="0.03975 0.03 0.061" class="cell_collision" />
         <inertial pos="-0.058048 0 -0.009924" mass="2.82498" fullinertia="0.004187795 0.00548083 0.004165976 0 -0.000783984 0" />
-        <joint name="openarm_lifter_joint" class="lifter" axis="0 0 1" range="0 0.3" />
+        <joint name="openarm_cell_lifter_joint" class="lifter" axis="0 0 1" range="0 0.3" />
       </body>
     </frame>
   </worldbody>
