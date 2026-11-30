@@ -27,7 +27,7 @@ limitations under the License.
            DM8009P ~0.13, DM4340 ~0.33, DM4310 ~0.03. Reference only; gearbox contributions
            are unconfirmed. Arm damping follows the V2 model. -->
       <default class="motor_DM8009">
-        <joint frictionloss="0.1" damping="1.0" armature="0.016" limited="true" type="hinge" />
+        <joint frictionloss="0.2" damping="1.0" armature="0.016" limited="true" type="hinge" />
         <position forcelimited="true" forcerange="-40 40" ctrllimited="true" />
       </default>
       <default class="motor_DM4340">
@@ -35,7 +35,7 @@ limitations under the License.
         <position forcelimited="true" forcerange="-27 27" ctrllimited="true" />
       </default>
       <default class="motor_DM4310">
-        <joint frictionloss="0.1" damping="0.9" armature="0.002" limited="true" type="hinge" />
+        <joint frictionloss="0.04" damping="0.9" armature="0.002" limited="true" type="hinge" />
         <position forcelimited="true" forcerange="-7 7" ctrllimited="true" />
       </default>
       <default class="motor_finger">
