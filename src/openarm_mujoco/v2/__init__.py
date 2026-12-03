@@ -86,7 +86,7 @@ def openarm_cell_xml() -> str:
 
 def openarm_demo_xml() -> str:
     """Return the XML path for OpenArm Cell demo."""
-    return asset_path("cell/demo.xml")
+    return asset_path("cell/task_scenes/demo.xml")
 
 
 def openarm_pedestal_xml() -> str:

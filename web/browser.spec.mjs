@@ -484,10 +484,13 @@ test("the HUD wraps long lines to fit", async () => {
 });
 
 test("teleop still works after switching scenes", async () => {
-  await page.selectOption("#scene-select", "pedestal/bottle_scene.xml");
+  await page.selectOption(
+    "#scene-select",
+    "pedestal/task_scenes/bottle_scene.xml",
+  );
   await page.waitForFunction(
     () =>
-      window.__app.scenePath === "pedestal/bottle_scene.xml" &&
+      window.__app.scenePath === "pedestal/task_scenes/bottle_scene.xml" &&
       window.__app.mjModel,
     { timeout: 60_000 },
   );

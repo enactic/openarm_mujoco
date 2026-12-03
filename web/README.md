@@ -18,8 +18,8 @@ How it works:
 
 The scene XMLs and mesh assets are fetched from the repository's `v2/`
 directory into an `MjVFS`, following each XML's `<model file>` /
-`meshdir` references recursively. A dropdown switches between all v2
-scenes (`bimanual/bimanual.xml`, `cell/*`, `pedestal/*`); each starts from
+`meshdir` references recursively. The dropdown reads `v2/scenes.json`. Cell and pedestal
+tasks live in `cell/task_scenes/` and `pedestal/task_scenes/`. Each scene starts from
 its `home` keyframe (or the IK home solution when the scene has none),
 and Backspace (like the Reset button) resets the whole scene to it. Cell
 scenes have a

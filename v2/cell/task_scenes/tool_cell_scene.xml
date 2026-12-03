@@ -22,8 +22,8 @@ pedestal table top z=0.40, cell table top z=1.005). The attached Cell provides i
 at their body-pos defaults.
 -->
 <mujoco model="openarm_v20_tool_cell">
-  <include file="scene_common.xml" />
-  <asset><model name="cell" file="assembly.xml"/></asset>
+  <include file="../scene_common.xml" />
+  <asset><model name="cell" file="../assembly.xml"/></asset>
 
   <worldbody>
     <attach model="cell" prefix=""/>

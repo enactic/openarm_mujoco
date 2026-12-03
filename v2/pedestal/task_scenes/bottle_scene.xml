@@ -21,7 +21,7 @@ turning it counterclockwise lifts it off the neck. Inactive grasp welds on
 the cap let either arm grasp and unscrew it.
 -->
 <mujoco model="openarm_v20_bottle">
-  <compiler meshdir="../assets" angle="radian"/>
+  <compiler meshdir="../../assets" angle="radian"/>
 
   <default>
     <default class="visual">
@@ -49,7 +49,7 @@ the cap let either arm grasp and unscrew it.
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="assembly.xml"/>
+    <model name="arm_pedestal" file="../assembly.xml"/>
   </asset>
 
   <worldbody>
@@ -105,7 +105,7 @@ the cap let either arm grasp and unscrew it.
     <weld name="grasp_left_cap"  body1="openarm_left_ee_base_link"  body2="bottle_cap" active="false" solref="0.02 1"/>
   </equality>
 
-  <include file="../components/actuators/position.xml" />
+  <include file="../../components/actuators/position.xml" />
 
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + cap turn/rise(18-19) = 20.

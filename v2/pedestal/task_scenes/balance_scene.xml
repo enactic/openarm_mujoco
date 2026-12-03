@@ -21,7 +21,7 @@ task on a 7-DOF arm. The plate weld starts inactive; a controller activates
 it at runtime after posing the arm.
 -->
 <mujoco model="openarm_v20_balance">
-  <compiler meshdir="../assets" angle="radian"/>
+  <compiler meshdir="../../assets" angle="radian"/>
 
   <statistic center="0.30 -0.05 0.60" extent="1.1" meansize="0.05"/>
   <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3"/>
@@ -40,7 +40,7 @@ it at runtime after posing the arm.
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="assembly.xml"/>
+    <model name="arm_pedestal" file="../assembly.xml"/>
   </asset>
 
   <worldbody>
@@ -116,7 +116,7 @@ it at runtime after posing the arm.
     <exclude body1="ball"  body2="openarm_right_link6"/>
   </contact>
 
-  <include file="../components/actuators/position.xml" />
+  <include file="../../components/actuators/position.xml" />
 
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + plate_free(18-24) + ball_free(25-31) = 32.

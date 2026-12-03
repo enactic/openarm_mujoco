@@ -23,7 +23,7 @@ table - the large tabletop would cover the bin's landing area. The
 "throw_ready" keyframe is a wind-up-adjacent start pose for the throw.
 -->
 <mujoco model="openarm_v20_throw">
-  <compiler meshdir="../assets" angle="radian"/>
+  <compiler meshdir="../../assets" angle="radian"/>
 
   <statistic center="0.4 -0.1 0.5" extent="1.4" meansize="0.05"/>
   <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
@@ -42,7 +42,7 @@ table - the large tabletop would cover the bin's landing area. The
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="assembly.xml"/>
+    <model name="arm_pedestal" file="../assembly.xml"/>
   </asset>
 
   <worldbody>
@@ -82,7 +82,7 @@ table - the large tabletop would cover the bin's landing area. The
     <weld name="grasp_right_orange" body1="openarm_right_ee_base_link" body2="ball_orange" active="false" solref="0.02 1"/>
   </equality>
 
-  <include file="../components/actuators/position.xml" />
+  <include file="../../components/actuators/position.xml" />
 
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + ball free joint(18-24) = 25.

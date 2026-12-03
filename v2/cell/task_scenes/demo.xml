@@ -15,8 +15,8 @@ limitations under the License.
 -->
 
 <mujoco model="openarm_bimanual cell demo">
-  <include file="scene_common.xml" />
-  <asset><model name="cell" file="assembly.xml"/></asset>
+  <include file="../scene_common.xml" />
+  <asset><model name="cell" file="../assembly.xml"/></asset>
 
   <worldbody>
     <attach model="cell" prefix=""/>
