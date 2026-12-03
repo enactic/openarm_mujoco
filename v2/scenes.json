@@ -1,7 +1,7 @@
 {
   "default": "cell/demo.xml",
   "scenes": [
-    "openarm_bimanual.xml",
+    "bimanual/bimanual.xml",
     "cell/cell.xml",
     "cell/demo.xml",
     "cell/articulated_cell_scene.xml",

@@ -18,31 +18,15 @@ limitations under the License.
 Cell variant of tool_scene.xml: the same graspable stick, out-of-reach block
 and far goal marker, placed on the cell workspace table. Objects keep their
 pose relative to the arm base (pedestal scene -> cell: x+0.185, z+0.605;
-pedestal table top z=0.40, cell table top z=1.005). The cell provides floor,
-lights, cameras and the "home" keyframe via <attach>; the stick and block start
+pedestal table top z=0.40, cell table top z=1.005). The attached Cell provides its cameras and "home" keyframe via <attach>; the stick and block start
 at their body-pos defaults.
 -->
 <mujoco model="openarm_v20_tool_cell">
-  <compiler angle="radian"/>
-
-  <statistic center="1.3 0 0.6" extent="3.5" meansize="0.05"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3"/>
-
-  <visual>
-    <map znear="0.00582857142857143" /> <!-- Near clip: 20.4 mm -->
-    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
-    <rgba haze="0.15 0.25 0.35 1"/>
-    <global azimuth="0" elevation="-20"/>
-    <quality shadowsize="8192"/>
-  </visual>
-
-  <asset>
-    <model name="cell" file="cell.xml"/>
-  </asset>
+  <include file="scene_common.xml" />
+  <asset><model name="cell" file="assembly.xml"/></asset>
 
   <worldbody>
     <attach model="cell" prefix=""/>
-
     <frame name="cell_task_surface" pos="0 0 1.0095">
       <!-- The stick (360 mm long, along x), grasped at its centre and used as a pusher
            that extends the reach forward. The tool lane sits at y=-0.26, outside the

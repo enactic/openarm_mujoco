@@ -17,7 +17,7 @@ limitations under the License.
 <!--
 Attachable component: the OpenArm bimanual arms mounted on the static
 pedestal. Scenes include it via
-  <asset><model name="arm_pedestal" file="openarm_pedestal.xml"/></asset>
+  <asset><model name="arm_pedestal" file="assembly.xml"/></asset>
   <worldbody><attach model="arm_pedestal" prefix=""/></worldbody>
 Scene furniture (floor, lights, cameras, keyframes) stays in the scenes.
 -->
@@ -60,7 +60,7 @@ Scene furniture (floor, lights, cameras, keyframes) stays in the scenes.
     <mesh name="body_column_collision" file="collision/body/column.stl" />
     <mesh name="body_diagonal_brace_collision" file="collision/body/diagonal_brace.stl" />
 
-    <model name="bimanual" file="../openarm_bimanual_model.xml"/>
+    <model name="bimanual" file="../bimanual/assembly.xml"/>
     <!-- ZED Mini mesh: Stereolabs, Apache-2.0.
          Source: https://github.com/stereolabs/zed-ros2-description/tree/22468247c1653d08a1e213809f3e9ce76291487d -->
     <mesh name="zedm" file="visual/zed/zedm.stl" />

@@ -17,7 +17,7 @@ limitations under the License.
 
 <!-- Reusable assembly; scene entries own the visualization settings. -->
 <mujoco model="openarm_v20">
-  <include file="openarm_bimanual_common.xml" />
+  <include file="../components/bimanual_common.xml" />
   <worldbody>
     <site name="arm_origin" pos="0 0 0" size="0.02" rgba="1 0.8 0 1" group="4" />
     <body name="openarm_left_base_link" pos="0 0.03 0">
@@ -26,7 +26,7 @@ limitations under the License.
       <geom name="base_link_left_01" type="mesh" mesh="base_link_left_01" class="visual" material="base_link_01_mat" />
       <geom name="base_link_left_collision_00" type="mesh" mesh="base_link_left_collision_00" class="collision" />
       <geom name="base_link_left_collision_01" type="mesh" mesh="base_link_left_collision_01" class="collision" />
-      <include file="components/left_arm.xml" />
+      <include file="../components/left_arm.xml" />
     </body>
     <body name="openarm_right_base_link" pos="0 -0.03 0">
       <inertial pos="0.00253124 -0.0258186 2.70658e-05" quat="0.70739772103 1.46856942085e-06 -2.1457591538e-05 0.706815721259" mass="1.14323" diaginertia="0.00159935 0.00113608 0.000750542" />
@@ -34,7 +34,7 @@ limitations under the License.
       <geom name="base_link_right_01" type="mesh" mesh="base_link_right_01" class="visual" material="base_link_01_mat" />
       <geom name="base_link_right_collision_00" type="mesh" mesh="base_link_right_collision_00" class="collision" />
       <geom name="base_link_right_collision_01" type="mesh" mesh="base_link_right_collision_01" class="collision" />
-      <include file="components/right_arm.xml" />
+      <include file="../components/right_arm.xml" />
     </body>
   </worldbody>
 </mujoco>
