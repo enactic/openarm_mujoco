@@ -66,7 +66,7 @@ openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # arm torque (N·m), grip
 ```
 
 V1 single-arm entries moved to [single/](v1/single/) and dual-arm entries to [pedestal/](v1/pedestal/).
-Custom V2 scenes must include either `position.xml` or `effort.xml` alongside the assembly, as shown in the [pedestal example](v2/pedestal/assembly.xml).
+When assembling a custom scene, select the position or effort actuator file for your model as shown in the [V1](v1/pedestal/pedestal_effort.xml) and [V2](v2/pedestal/pedestal_effort.xml) pedestal entries.
 
 ## OpenArm MuJoCo Web
 
