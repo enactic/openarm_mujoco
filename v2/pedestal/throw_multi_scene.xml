@@ -118,6 +118,8 @@ cell table. The "throw_ready" keyframe is a wind-up-adjacent start pose.
     <weld name="grasp_right_purple" body1="openarm_right_ee_base_link" body2="ball_purple" active="false" solref="0.02 1"/>
   </equality>
 
+  <include file="../components/actuators/position.xml" />
+
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + 5 balls x 7 (18-52) = 53.
          "home": the shared pedestal pose (ctrl set so the position actuators

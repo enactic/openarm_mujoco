@@ -84,6 +84,8 @@ two-ball catch.
     <weld name="grasp_right_ball" body1="openarm_right_ee_base_link" body2="ball" active="false" solref="0.02 1"/>
   </equality>
 
+  <include file="../components/actuators/position.xml" />
+
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + ball free joint(18-24) = 25.
          "home": the shared pedestal pose (ctrl set so the position actuators

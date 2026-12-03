@@ -58,6 +58,17 @@ With Wall Collisions:
 openarm-mujoco-launch --walls
 ```
 
+From the source checkout, choose the V2 fixed pedestal scene:
+
+```bash
+openarm-mujoco-launch v2/pedestal/pedestal.xml         # position control
+openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # direct arm torque
+```
+
+The effort scene takes joint torque commands in N·m for the 14 arm joints.
+The grippers still take position commands. The robot starts at the home pose
+with zero arm torque, so the arms move under gravity when simulation runs.
+
 For v1 Bimanual Model (from the source checkout):
 
 ```bash

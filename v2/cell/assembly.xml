@@ -96,6 +96,7 @@ limitations under the License.
 
   <!-- Keep Cell assets and the lifter actuator first to preserve their compiled indices. -->
   <include file="../components/bimanual_common.xml" />
+  <include file="../components/actuators/position.xml" />
 
   <asset>
     <material name="cell_base_link_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />

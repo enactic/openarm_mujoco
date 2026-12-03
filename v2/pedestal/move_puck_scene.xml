@@ -79,6 +79,8 @@ puck can be pushed to a goal with the closed gripper, or grasped and placed
     </body>
   </worldbody>
 
+  <include file="../components/actuators/position.xml" />
+
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + puck(18-24) = 25. Arms at the
          shared "home" pose (same as pedestal.xml, with ctrl set so the

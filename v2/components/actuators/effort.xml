@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+Copyright 2026 Enactic, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mujocoinclude>
+  <actuator>
+    <motor name="left_joint1_ctrl" joint="openarm_left_joint1" gear="1" ctrllimited="true" ctrlrange="-40 40" forcelimited="true" forcerange="-40 40" />
+    <motor name="left_joint2_ctrl" joint="openarm_left_joint2" gear="1" ctrllimited="true" ctrlrange="-40 40" forcelimited="true" forcerange="-40 40" />
+    <motor name="left_joint3_ctrl" joint="openarm_left_joint3" gear="1" ctrllimited="true" ctrlrange="-27 27" forcelimited="true" forcerange="-27 27" />
+    <motor name="left_joint4_ctrl" joint="openarm_left_joint4" gear="1" ctrllimited="true" ctrlrange="-27 27" forcelimited="true" forcerange="-27 27" />
+    <motor name="left_joint5_ctrl" joint="openarm_left_joint5" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <motor name="left_joint6_ctrl" joint="openarm_left_joint6" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <motor name="left_joint7_ctrl" joint="openarm_left_joint7" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <position name="left_finger1_ctrl" joint="openarm_left_finger_joint1" ctrllimited="true" forcelimited="true" forcerange="-7 7" kp="10" kv="0.2" ctrlrange="-0.4 0.7854" />
+    <motor name="right_joint1_ctrl" joint="openarm_right_joint1" gear="1" ctrllimited="true" ctrlrange="-40 40" forcelimited="true" forcerange="-40 40" />
+    <motor name="right_joint2_ctrl" joint="openarm_right_joint2" gear="1" ctrllimited="true" ctrlrange="-40 40" forcelimited="true" forcerange="-40 40" />
+    <motor name="right_joint3_ctrl" joint="openarm_right_joint3" gear="1" ctrllimited="true" ctrlrange="-27 27" forcelimited="true" forcerange="-27 27" />
+    <motor name="right_joint4_ctrl" joint="openarm_right_joint4" gear="1" ctrllimited="true" ctrlrange="-27 27" forcelimited="true" forcerange="-27 27" />
+    <motor name="right_joint5_ctrl" joint="openarm_right_joint5" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <motor name="right_joint6_ctrl" joint="openarm_right_joint6" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <motor name="right_joint7_ctrl" joint="openarm_right_joint7" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <position name="right_finger1_ctrl" joint="openarm_right_finger_joint1" ctrllimited="true" forcelimited="true" forcerange="-7 7" kp="10" kv="0.2" ctrlrange="-0.7854 0.4" />
+  </actuator>
+</mujocoinclude>

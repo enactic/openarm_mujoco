@@ -17,6 +17,7 @@ limitations under the License.
 
 <mujoco model="openarm_v20">
   <include file="assembly.xml" />
+  <include file="../components/actuators/position.xml" />
   <statistic extent="0.736088898238483" />
   <visual>
     <map znear="0.0277140438455447" /> <!-- Near clip: 20.4 mm -->

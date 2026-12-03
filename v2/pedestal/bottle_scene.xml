@@ -105,6 +105,8 @@ the cap let either arm grasp and unscrew it.
     <weld name="grasp_left_cap"  body1="openarm_left_ee_base_link"  body2="bottle_cap" active="false" solref="0.02 1"/>
   </equality>
 
+  <include file="../components/actuators/position.xml" />
+
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + cap turn/rise(18-19) = 20.
          Arms at the shared "home" pose (same as pedestal.xml, with ctrl set so
