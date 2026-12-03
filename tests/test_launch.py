@@ -36,8 +36,12 @@ class LaunchTests(unittest.TestCase):
               <worldbody><body><joint name="j"/>
                 <geom type="sphere" size="0.1" mass="1"/>
               </body></worldbody>
-              <actuator><position joint="j" kp="10"/></actuator>
-              <keyframe><key name="home" qpos="0.3" ctrl="0"/></keyframe>
+              <actuator>
+                <position name="angle" joint="j" kp="10"/>
+                <intvelocity name="setpoint_rate" joint="j" kp="10" actrange="-1 1"/>
+                <motor name="torque" joint="j"/>
+              </actuator>
+              <keyframe><key name="home" qpos="0.3" act="0.3" ctrl="0 -0.2 0.5"/></keyframe>
             </mujoco>
         """)
 
@@ -62,7 +66,7 @@ class LaunchTests(unittest.TestCase):
         self.assertIs(model, self.model)
         self.assertEqual(model.opt.timestep, 0.001)
         np.testing.assert_allclose(data.qpos, [0.3])
-        np.testing.assert_allclose(data.ctrl, [0.3])
+        np.testing.assert_allclose(data.ctrl, [0.3, -0.2, 0.5])
 
     def test_static_is_paced_without_integrating_or_following_ctrl(self):
         viewer = SimpleNamespace(
@@ -88,7 +92,7 @@ class LaunchTests(unittest.TestCase):
         data = passive.call_args.args[1]
         self.assertEqual(data.time, 0)
         np.testing.assert_allclose(data.qpos, [0.3])
-        np.testing.assert_allclose(data.ctrl, [1])
+        np.testing.assert_allclose(data.ctrl, [1, 1, 1])
 
     def test_missing_keyframe_does_not_launch(self):
         with (

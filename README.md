@@ -58,11 +58,15 @@ With Wall Collisions:
 openarm-mujoco-launch --walls
 ```
 
-For v1 Bimanual Model (from the source checkout):
+From a source checkout, for example:
 
 ```bash
-openarm-mujoco-launch v1/scene.xml --keyframe home
+openarm-mujoco-launch v1/pedestal/pedestal.xml
+openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # arm torque (N·m), gripper position
 ```
+
+V1 single-arm entries moved to [single/](v1/single/) and dual-arm entries to [pedestal/](v1/pedestal/).
+When assembling a custom scene, select the position or effort actuator file for your model as shown in the [V1](v1/pedestal/pedestal_effort.xml) and [V2](v2/pedestal/pedestal_effort.xml) pedestal entries.
 
 ## OpenArm MuJoCo Web
 

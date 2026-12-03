@@ -92,6 +92,8 @@ it needs no yaw alignment.
     <weld name="grasp_right_peg" body1="openarm_right_ee_base_link" body2="peg" active="false" solref="0.02 1"/>
   </equality>
 
+  <include file="../components/actuators/position.xml" />
+
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + peg(18-24) = 25.
          Arms at the shared "home" pose (same as pedestal.xml, with ctrl set so

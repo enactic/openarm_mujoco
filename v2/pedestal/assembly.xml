@@ -16,10 +16,13 @@ limitations under the License.
 
 <!--
 Attachable component: the OpenArm bimanual arms mounted on the static
-pedestal. Scenes include it via
+pedestal. A position-controlled scene in this directory uses:
+  <include file="scene_common.xml" />
   <asset><model name="arm_pedestal" file="assembly.xml"/></asset>
   <worldbody><attach model="arm_pedestal" prefix=""/></worldbody>
-Scene furniture (floor, lights, cameras, keyframes) stays in the scenes.
+  <include file="../components/actuators/position.xml" />
+For direct arm torque, select effort.xml instead. Scene furniture and
+keyframes are defined by the scene entry.
 -->
 <mujoco model="openarm_pedestal">
   <compiler meshdir="../assets" angle="radian"/>

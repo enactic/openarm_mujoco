@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <!--
 Copyright 2025 Enactic, Inc.
 
@@ -14,9 +15,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<mujoco model="openarm_bimanual scene">
-  <include file="openarm_bimanual.xml"/>
-
+<mujocoinclude>
   <statistic center="0 0 0.43" extent=".85" meansize="0.05"/>
 
   <visual>
@@ -37,4 +36,4 @@ limitations under the License.
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
   </worldbody>
-</mujoco>
+</mujocoinclude>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright 2025 Enactic, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mujocoinclude>
+  <actuator>
+    <motor name="joint1_ctrl" joint="openarm_joint1" gear="1" ctrllimited="true" ctrlrange="-40 40" forcelimited="true" forcerange="-40 40" />
+    <motor name="joint2_ctrl" joint="openarm_joint2" gear="1" ctrllimited="true" ctrlrange="-40 40" forcelimited="true" forcerange="-40 40" />
+    <motor name="joint3_ctrl" joint="openarm_joint3" gear="1" ctrllimited="true" ctrlrange="-27 27" forcelimited="true" forcerange="-27 27" />
+    <motor name="joint4_ctrl" joint="openarm_joint4" gear="1" ctrllimited="true" ctrlrange="-27 27" forcelimited="true" forcerange="-27 27" />
+    <motor name="joint5_ctrl" joint="openarm_joint5" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <motor name="joint6_ctrl" joint="openarm_joint6" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <motor name="joint7_ctrl" joint="openarm_joint7" gear="1" ctrllimited="true" ctrlrange="-7 7" forcelimited="true" forcerange="-7 7" />
+    <position name="finger_ctrl" joint="openarm_finger_joint1" class="motor_finger" kp="5664"
+      kv="113.3" />
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 1.570796 0 0 0 0.044 0.044" ctrl="0 0 0 0 0 0 0 0.044" />
+  </keyframe>
+</mujocoinclude>

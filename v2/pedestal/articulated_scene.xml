@@ -117,6 +117,8 @@ for either arm. (The turnable valve lives in valve_scene.xml.)
     <weld name="grasp_left_door"    body1="openarm_left_ee_base_link"  body2="door"   active="false" solref="0.02 1"/>
   </equality>
 
+  <include file="../components/actuators/position.xml" />
+
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + drawer(18) + door(19) = 20.
          Arms at the shared "home" pose (same as pedestal.xml, with ctrl set so

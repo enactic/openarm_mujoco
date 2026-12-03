@@ -81,11 +81,19 @@ def main() -> int:
             )
             return 2
         mujoco.mj_resetDataKeyframe(model, data, key_id)
-        # Sync ctrl to qpos so position actuators hold the keyframe pose.
+        # intvelocity shares the position feedback law but takes a setpoint rate.
         for i in range(model.nu):
-            jid = model.actuator_trnid[i, 0]
-            if jid >= 0:
-                data.ctrl[i] = data.qpos[model.jnt_qposadr[jid]]
+            gain = model.actuator_gainprm[i, 0]
+            if (
+                model.actuator_trntype[i] == mujoco.mjtTrn.mjTRN_JOINT
+                and model.actuator_dyntype[i] != mujoco.mjtDyn.mjDYN_INTEGRATOR
+                and model.actuator_gaintype[i] == mujoco.mjtGain.mjGAIN_FIXED
+                and model.actuator_biastype[i] == mujoco.mjtBias.mjBIAS_AFFINE
+                and gain > 0
+                and model.actuator_biasprm[i, 1] == -gain
+            ):
+                joint_id = model.actuator_trnid[i, 0]
+                data.ctrl[i] = data.qpos[model.jnt_qposadr[joint_id]]
 
         mujoco.mj_forward(model, data)
 
