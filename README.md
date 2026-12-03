@@ -65,15 +65,21 @@ openarm-mujoco-launch v2/pedestal/pedestal.xml         # position control
 openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # direct arm torque
 ```
 
-The effort scene takes joint torque commands in N·m for the 14 arm joints.
-The grippers still take position commands. The robot starts at the home pose
-with zero arm torque, so the arms move under gravity when simulation runs.
+V1 scenes are available from the source checkout. Pass the selected XML
+path to `openarm-mujoco-launch`.
 
-For v1 Bimanual Model (from the source checkout):
+| Previous V1 entry | Position control | Direct arm torque |
+| --- | --- | --- |
+| `v1/openarm.xml` | `v1/single/single.xml` | `v1/single/single_effort.xml` |
+| `v1/openarm_bimanual.xml` | `v1/bimanual/bimanual.xml` | `v1/bimanual/bimanual_effort.xml` |
+| `v1/scene.xml` | `v1/pedestal/pedestal.xml` | `v1/pedestal/pedestal_effort.xml` |
 
-```bash
-openarm-mujoco-launch v1/pedestal/pedestal.xml --keyframe home
-```
+Both V1 dual-arm entries use the pedestal assembly. The pedestal scene also
+includes the floor, lighting and preview camera settings.
+
+In the effort scenes, each arm takes seven joint torque commands in N·m.
+Grippers take position commands (metres for V1). Arm torque starts at zero
+at the home pose, so the arms move under gravity when simulation runs.
 
 ## OpenArm MuJoCo Web
 
