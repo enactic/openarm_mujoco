@@ -76,7 +76,7 @@ limitations under the License.
     <material name="zed_mount_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
     <material name="zed_mount_01_mat" rgba="1 0.949019608 0.909803922 1" specular="0.0" shininess="0.0" />
     <!-- <mesh name="body_link0_5" file="visual/cell/cover.obj"  scale="0.001 0.001 0.001"/> -->
-    <model name="bimanual" file="../openarm_bimanual_cell.xml"/>
+    <model name="bimanual" file="bimanual_assembly.xml"/>
     <!-- ZED Mini mesh: Stereolabs, Apache-2.0.
          Source: https://github.com/stereolabs/zed-ros2-description/tree/22468247c1653d08a1e213809f3e9ce76291487d -->
     <mesh name="zedm" file="visual/zed/zedm.stl" />

@@ -54,7 +54,7 @@ limitations under the License.
       </default>
     </default>
   </default>
-  <compiler angle="radian" meshdir="assets" />
+  <compiler angle="radian" meshdir="../assets" />
   <!-- Grasping needs the elliptic friction cone: under the default pyramidal
        cone a pinched object creeps out of the jaws under load however high the
        friction coefficients are, and impratio raises the stiffness of the

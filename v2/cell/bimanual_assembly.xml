@@ -16,8 +16,8 @@ limitations under the License.
 -->
 
 <mujoco model="openarm_v20_cell">
-  <include file="openarm_bimanual_common.xml" />
-  <compiler meshdir="assets" />
+  <include file="../components/bimanual_common.xml" />
+  <compiler meshdir="../assets" />
   <asset>
     <material name="cell_base_link_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
     <material name="cell_base_link_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
@@ -38,7 +38,7 @@ limitations under the License.
       <geom name="base_link_left_01" type="mesh" mesh="cell_base_link_left_01_y180" material="cell_base_link_01_mat" class="visual" />
       <geom name="base_link_left_collision_00" type="mesh" mesh="cell_base_link_left_collision_00" quat="0 0 1 0" class="collision" />
       <geom name="base_link_left_collision_01" type="mesh" mesh="cell_base_link_left_collision_01" quat="0 0 1 0" class="collision" />
-      <include file="components/left_arm.xml" />
+      <include file="../components/left_arm.xml" />
     </body>
     <body name="openarm_right_base_link" pos="0 -0.03 0">
       <inertial pos="-0.00253124 -0.0258186 -2.70658e-05" quat="2.1457591538e-05 0.706815721259 0.70739772103 -1.46856942085e-06" mass="1.14323" diaginertia="0.00159935 0.00113608 0.000750542" />
@@ -46,7 +46,7 @@ limitations under the License.
       <geom name="base_link_right_01" type="mesh" mesh="cell_base_link_right_01_y180" material="cell_base_link_01_mat" class="visual" />
       <geom name="base_link_right_collision_00" type="mesh" mesh="cell_base_link_right_collision_00" quat="0 0 1 0" class="collision" />
       <geom name="base_link_right_collision_01" type="mesh" mesh="cell_base_link_right_collision_01" quat="0 0 1 0" class="collision" />
-      <include file="components/right_arm.xml" />
+      <include file="../components/right_arm.xml" />
     </body>
   </worldbody>
 </mujoco>
