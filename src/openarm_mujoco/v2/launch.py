@@ -81,12 +81,12 @@ def main() -> int:
             )
             return 2
         mujoco.mj_resetDataKeyframe(model, data, key_id)
-        # A position servo has a fixed gain and a matching negative
-        # position bias. Keep the authored keyframe controls for motors.
+        # intvelocity shares the position feedback law but takes a setpoint rate.
         for i in range(model.nu):
             gain = model.actuator_gainprm[i, 0]
             if (
                 model.actuator_trntype[i] == mujoco.mjtTrn.mjTRN_JOINT
+                and model.actuator_dyntype[i] != mujoco.mjtDyn.mjDYN_INTEGRATOR
                 and model.actuator_gaintype[i] == mujoco.mjtGain.mjGAIN_FIXED
                 and model.actuator_biastype[i] == mujoco.mjtBias.mjBIAS_AFFINE
                 and gain > 0

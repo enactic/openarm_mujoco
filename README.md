@@ -65,6 +65,16 @@ openarm-mujoco-launch v2/pedestal/pedestal.xml         # position control
 openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # direct arm torque
 ```
 
+Custom scenes that load the V2 pedestal or bimanual `assembly.xml` must now
+include one actuator file at the top level to drive the robot. For a scene
+in `v2/pedestal/` or `v2/bimanual/`, use:
+
+```xml
+<include file="../components/actuators/position.xml" />
+```
+
+Choose `effort.xml` from the same directory for direct arm torque.
+
 V1 scenes are available from the source checkout. Pass the selected XML
 path to `openarm-mujoco-launch`.
 
