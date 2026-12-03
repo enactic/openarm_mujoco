@@ -58,38 +58,15 @@ With Wall Collisions:
 openarm-mujoco-launch --walls
 ```
 
-From the source checkout, choose the V2 fixed pedestal scene:
+From a source checkout, for example:
 
 ```bash
-openarm-mujoco-launch v2/pedestal/pedestal.xml         # position control
-openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # direct arm torque
+openarm-mujoco-launch v1/pedestal/pedestal.xml
+openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # arm torque (N·m), gripper position
 ```
 
-Custom scenes that load the V2 pedestal or bimanual `assembly.xml` must now
-include one actuator file at the top level to drive the robot. For a scene
-in `v2/pedestal/` or `v2/bimanual/`, use:
-
-```xml
-<include file="../components/actuators/position.xml" />
-```
-
-Choose `effort.xml` from the same directory for direct arm torque.
-
-V1 scenes are available from the source checkout. Pass the selected XML
-path to `openarm-mujoco-launch`.
-
-| Previous V1 entry | Position control | Direct arm torque |
-| --- | --- | --- |
-| `v1/openarm.xml` | `v1/single/single.xml` | `v1/single/single_effort.xml` |
-| `v1/scene.xml`, `v1/openarm_bimanual.xml` | `v1/pedestal/pedestal.xml` | `v1/pedestal/pedestal_effort.xml` |
-
-The pedestal entries include a floor and lighting. For a custom scene that
-previously embedded the floorless `v1/openarm_bimanual.xml`, use the includes
-from the desired pedestal entry and omit `scene_common.xml`.
-
-In the effort scenes, each arm takes seven joint torque commands in N·m.
-Grippers take position commands (metres for V1). Arm torque starts at zero
-at the home pose, so the arms move under gravity when simulation runs.
+V1 single-arm entries moved to [single/](v1/single/) and dual-arm entries to [pedestal/](v1/pedestal/).
+Custom V2 scenes must include either `position.xml` or `effort.xml` alongside the assembly, as shown in the [pedestal example](v2/pedestal/assembly.xml).
 
 ## OpenArm MuJoCo Web
 
