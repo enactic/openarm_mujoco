@@ -17,6 +17,6 @@ limitations under the License.
 
 <mujoco model="openarm_v1_single_effort">
   <include file="../components/common.xml" />
-  <include file="assembly.xml" />
+  <include file="../components/single_arm.xml" />
   <include file="../components/actuators/single_effort.xml" />
 </mujoco>

@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+Copyright 2025 Enactic, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mujoco model="openarm">
+  <compiler angle="radian" meshdir="../meshes" />
+
+  <asset>
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
+
+    <mesh name="body_column_collision" file="collision/body/split_6parts/column.stl" />
+    <mesh name="body_diagonal_brace_collision" file="collision/body/split_6parts/diagonal_brace.stl" />
+    <mesh name="body_base_plate_collision" file="collision/body/split_6parts/base_plate.stl" />
+    <mesh name="body_base_bracket_left_collision" file="collision/body/split_6parts/base_bracket_left.stl" />
+    <mesh name="body_base_bracket_right_collision" file="collision/body/split_6parts/base_bracket_right.stl" />
+    <mesh name="body_chest_cover_collision" file="collision/body/split_6parts/chest_cover.stl" />
+    <mesh name="link0_collision" file="collision/arm/link0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link0_collision_left" file="collision/arm/link0_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link1_collision" file="collision/arm/link1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link1_collision_left" file="collision/arm/link1_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link2_collision" file="collision/arm/link2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link2_collision_left" file="collision/arm/link2_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link3_collision" file="collision/arm/link3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link4_collision" file="collision/arm/link4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link5_collision" file="collision/arm/link5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link5_collision_left" file="collision/arm/link5_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link6_collision" file="collision/arm/link6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link6_collision_left" file="collision/arm/link6_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link7_collision" file="collision/arm/link7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link7_collision_left" file="collision/arm/link7_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hand_collision" file="collision/gripper/hand.stl" scale="0.001 0.001 0.001" />
+    <mesh name="finger_collision" file="collision/gripper/finger.stl" scale="0.001 0.001 0.001" />
+
+    <mesh name="body_link0_0.obj" file="visual/body/body_link0_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="body_link0_1.obj" file="visual/body/body_link0_1.obj" scale="0.001 0.001 0.001" />
+
+    <mesh name="link0_0.obj" file="visual/arm/link0_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link0_1.obj" file="visual/arm/link0_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link0_0_left.obj" file="visual/arm/link0_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link0_1_left.obj" file="visual/arm/link0_1.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link1_0.obj" file="visual/arm/link1_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link1_0_left.obj" file="visual/arm/link1_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link2_0.obj" file="visual/arm/link2_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link2_0_left.obj" file="visual/arm/link2_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link3_0.obj" file="visual/arm/link3_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link3_1.obj" file="visual/arm/link3_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link4_0.obj" file="visual/arm/link4_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link4_1.obj" file="visual/arm/link4_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link5_0.obj" file="visual/arm/link5_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link5_1.obj" file="visual/arm/link5_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link5_0_left.obj" file="visual/arm/link5_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link5_1_left.obj" file="visual/arm/link5_1.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link6_0.obj" file="visual/arm/link6_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link6_1.obj" file="visual/arm/link6_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link6_0_left.obj" file="visual/arm/link6_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link6_1_left.obj" file="visual/arm/link6_1.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link7_0.obj" file="visual/arm/link7_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link7_1.obj" file="visual/arm/link7_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link7_0_left.obj" file="visual/arm/link7_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link7_1_left.obj" file="visual/arm/link7_1.obj" scale="0.001 -0.001 0.001" />
+
+    <mesh name="hand_0.obj" file="visual/gripper/hand_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="finger_0.obj" file="visual/gripper/finger_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="finger_1.obj" file="visual/gripper/finger_1.obj" scale="0.001 0.001 0.001" />
+
+    <material name="matte_black" rgba="0.24705882 0.24705882 0.24705882 1.0"
+      reflectance="0.05098039000000001" shininess="0.5" />
+    <material name="metal_silver" rgba="0.79607843 0.79607843 0.79607843 1.0" reflectance="1.0"
+      shininess="1.0" />
+  </asset>
+
+  <worldbody>
+
+    <body name="openarm_body_link0" pos="0 0 0" quat="1.0 0.0 0.0 0.0">
+      <!-- Shoulder-center origin: +x forward, +y left, +z up. -->
+      <site name="arm_origin" pos="0 0 0.697" size="0.02" rgba="1 0.8 0 1" group="4" />
+      <inertial pos="-0.016206894902 0 0.244091987626" quat="1.0 0.0 0.0 0.0" mass="3.74"
+        diaginertia="0.248946829107 0.253033907704 0.0140271775534" />
+      <geom name="openarm_body_column_collision" type="mesh" mesh="body_column_collision" class="collision" />
+      <geom name="openarm_body_diagonal_brace_collision" type="mesh" mesh="body_diagonal_brace_collision" class="collision" />
+      <geom name="openarm_body_base_plate_collision" type="mesh" mesh="body_base_plate_collision" class="collision" />
+      <geom name="openarm_body_base_bracket_left_collision" type="mesh" mesh="body_base_bracket_left_collision" class="collision" />
+      <geom name="openarm_body_base_bracket_right_collision" type="mesh" mesh="body_base_bracket_right_collision" class="collision" />
+      <geom name="openarm_body_chest_cover_collision" type="mesh" mesh="body_chest_cover_collision" class="collision" />
+      <geom name="openarm_body_link0_visual_0" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0"
+        material="matte_black" type="mesh" mesh="body_link0_0.obj" class="visual" />
+      <geom name="openarm_body_link0_visual_1" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0"
+        material="metal_silver" type="mesh" mesh="body_link0_1.obj" class="visual" />
+      <body name="openarm_left_link0" pos="0.0 0.030 0.697"
+        quat="0.7071054825112363 -0.7071080798594735 0.0 0.0">
+        <include file="../components/left_arm.xml" />
+      </body>
+      <body name="openarm_right_link0" pos="0.0 -0.030 0.697"
+        quat="0.7071054825112363 0.7071080798594735 0.0 0.0">
+        <include file="../components/right_arm.xml" />
+      </body>
+    </body>
+    <site name="world_site" pos="0 0 0" quat="1 0 0 0" />
+    <camera name="front_camera" mode="track" fovy="90.0"
+      quat="4.329780281177467e-17 4.329780281177466e-17 0.7071067811865475 0.7071067811865476"
+      pos="0.0 2.0 0.5" />
+    <camera name="side_camera" mode="track" fovy="90.0"
+      quat="-0.5 -0.4999999999999999 0.5 0.5000000000000001" pos="-2.0 0.0 0.5" />
+
+  </worldbody>
+
+  <tendon>
+    <fixed name="split_right">
+      <joint joint="openarm_right_finger_joint1" coef="0.5" />
+      <joint joint="openarm_right_finger_joint2" coef="0.5" />
+    </fixed>
+    <fixed name="split_left">
+      <joint joint="openarm_left_finger_joint1" coef="0.5" />
+      <joint joint="openarm_left_finger_joint2" coef="0.5" />
+    </fixed>
+  </tendon>
+  <equality>
+    <joint joint1="openarm_right_finger_joint1" joint2="openarm_right_finger_joint2"
+      solimp="0.95 0.99 0.001" solref="0.005 1" />
+    <joint joint1="openarm_left_finger_joint1" joint2="openarm_left_finger_joint2"
+      solimp="0.95 0.99 0.001" solref="0.005 1" />
+  </equality>
+
+
+  <contact>
+    <exclude body1="openarm_body_link0" body2="openarm_left_link0" />
+    <exclude body1="openarm_left_link0" body2="openarm_left_link1" />
+    <exclude body1="openarm_left_link0" body2="openarm_left_link2" />
+    <exclude body1="openarm_left_link0" body2="openarm_left_link3" />
+    <exclude body1="openarm_left_link1" body2="openarm_left_link2" />
+    <exclude body1="openarm_left_link1" body2="openarm_left_link3" />
+    <exclude body1="openarm_left_link2" body2="openarm_left_link3" />
+    <exclude body1="openarm_left_link3" body2="openarm_left_link4" />
+    <exclude body1="openarm_left_link4" body2="openarm_left_link5" />
+    <exclude body1="openarm_left_link5" body2="openarm_left_link6" />
+    <exclude body1="openarm_left_link5" body2="openarm_left_link7" />
+    <exclude body1="openarm_left_link6" body2="openarm_left_link7" />
+    <exclude body1="openarm_body_link0" body2="openarm_right_link0" />
+    <exclude body1="openarm_right_link0" body2="openarm_right_link1" />
+    <exclude body1="openarm_right_link0" body2="openarm_right_link2" />
+    <exclude body1="openarm_right_link0" body2="openarm_right_link3" />
+    <exclude body1="openarm_right_link1" body2="openarm_right_link2" />
+    <exclude body1="openarm_right_link1" body2="openarm_right_link3" />
+    <exclude body1="openarm_right_link2" body2="openarm_right_link3" />
+    <exclude body1="openarm_right_link3" body2="openarm_right_link4" />
+    <exclude body1="openarm_right_link4" body2="openarm_right_link5" />
+    <exclude body1="openarm_right_link5" body2="openarm_right_link6" />
+    <exclude body1="openarm_right_link5" body2="openarm_right_link7" />
+    <exclude body1="openarm_right_link6" body2="openarm_right_link7" />
+    <exclude body1="openarm_left_link7" body2="openarm_left_right_finger" />
+    <exclude body1="openarm_left_link7" body2="openarm_left_left_finger" />
+    <exclude body1="openarm_right_link7" body2="openarm_right_right_finger" />
+    <exclude body1="openarm_right_link7" body2="openarm_right_left_finger" />
+  </contact>
+
+  <sensor>
+    <framepos name="world_site_pos" objtype="site" objname="world_site" />
+    <framequat name="world_site_quat" objtype="site" objname="world_site" />
+    <framelinvel name="world_site_linvel" objtype="site" objname="world_site" />
+    <frameangvel name="world_site_angvel" objtype="site" objname="world_site" />
+    <velocimeter name="world_site_vel" site="world_site" />
+  </sensor>
+</mujoco>

@@ -17,7 +17,7 @@ limitations under the License.
 
 <mujoco model="openarm_bimanual scene">
   <include file="../components/common.xml" />
-  <include file="../bimanual/assembly.xml" />
+  <include file="assembly.xml" />
   <include file="../components/actuators/bimanual_position.xml" />
   <include file="scene_common.xml" />
 </mujoco>
