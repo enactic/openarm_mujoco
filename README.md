@@ -71,11 +71,11 @@ path to `openarm-mujoco-launch`.
 | Previous V1 entry | Position control | Direct arm torque |
 | --- | --- | --- |
 | `v1/openarm.xml` | `v1/single/single.xml` | `v1/single/single_effort.xml` |
-| `v1/openarm_bimanual.xml` | `v1/pedestal/pedestal_no_floor.xml` | `v1/pedestal/pedestal_no_floor_effort.xml` |
-| `v1/scene.xml` | `v1/pedestal/pedestal.xml` | `v1/pedestal/pedestal_effort.xml` |
+| `v1/scene.xml`, `v1/openarm_bimanual.xml` | `v1/pedestal/pedestal.xml` | `v1/pedestal/pedestal_effort.xml` |
 
-Both V1 dual-arm entries use the pedestal assembly. The pedestal scene also
-includes the floor, lighting and preview camera settings.
+The pedestal entries include a floor and lighting. For a custom scene that
+previously embedded the floorless `v1/openarm_bimanual.xml`, use the includes
+from the desired pedestal entry and omit `scene_common.xml`.
 
 In the effort scenes, each arm takes seven joint torque commands in N·m.
 Grippers take position commands (metres for V1). Arm torque starts at zero
