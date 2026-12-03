@@ -20,8 +20,8 @@ socket, placed on the cell workspace table. Objects use the sheet surface (z=1.0
 The attached Cell provides its cameras and "home" keyframe via <attach>; the peg starts at its body-pos default.
 -->
 <mujoco model="openarm_v20_peg_socket_cell">
-  <include file="scene_common.xml" />
-  <asset><model name="cell" file="assembly.xml"/></asset>
+  <include file="../scene_common.xml" />
+  <asset><model name="cell" file="../assembly.xml"/></asset>
 
   <worldbody>
     <attach model="cell" prefix=""/>

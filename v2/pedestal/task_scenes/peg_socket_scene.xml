@@ -22,7 +22,7 @@ it needs no yaw alignment.
 -->
 
 <mujoco model="openarm_v20_peg_socket">
-  <compiler meshdir="../assets" angle="radian"/>
+  <compiler meshdir="../../assets" angle="radian"/>
 
   <statistic center="0 0 0.6" extent="1.1" meansize="0.05"/>
   <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
@@ -41,7 +41,7 @@ it needs no yaw alignment.
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="assembly.xml"/>
+    <model name="arm_pedestal" file="../assembly.xml"/>
   </asset>
 
   <worldbody>
@@ -92,7 +92,7 @@ it needs no yaw alignment.
     <weld name="grasp_right_peg" body1="openarm_right_ee_base_link" body2="peg" active="false" solref="0.02 1"/>
   </equality>
 
-  <include file="../components/actuators/position.xml" />
+  <include file="../../components/actuators/position.xml" />
 
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + peg(18-24) = 25.

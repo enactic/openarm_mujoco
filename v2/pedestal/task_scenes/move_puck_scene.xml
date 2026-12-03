@@ -21,7 +21,7 @@ puck can be pushed to a goal with the closed gripper, or grasped and placed
 -->
 
 <mujoco model="openarm_v20_move_puck">
-  <compiler meshdir="../assets" angle="radian"/>
+  <compiler meshdir="../../assets" angle="radian"/>
 
   <statistic center="0 0 0.6" extent="1.1" meansize="0.05"/>
   <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
@@ -40,7 +40,7 @@ puck can be pushed to a goal with the closed gripper, or grasped and placed
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="assembly.xml"/>
+    <model name="arm_pedestal" file="../assembly.xml"/>
   </asset>
 
   <worldbody>
@@ -79,7 +79,7 @@ puck can be pushed to a goal with the closed gripper, or grasped and placed
     </body>
   </worldbody>
 
-  <include file="../components/actuators/position.xml" />
+  <include file="../../components/actuators/position.xml" />
 
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + puck(18-24) = 25. Arms at the

@@ -20,8 +20,8 @@ placed on the cell workspace table. Objects use the sheet surface (z=1.0095) as 
 The attached Cell provides its cameras and "home" keyframe via <attach>; task joints start at their zero defaults.
 -->
 <mujoco model="openarm_v20_bottle_cell">
-  <include file="scene_common.xml" />
-  <asset><model name="cell" file="assembly.xml"/></asset>
+  <include file="../scene_common.xml" />
+  <asset><model name="cell" file="../assembly.xml"/></asset>
 
   <default>
     <default class="visual">

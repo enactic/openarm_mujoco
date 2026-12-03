@@ -21,8 +21,8 @@ The attached Cell provides its cameras and "home" keyframe via <attach>; task jo
 defaults.
 -->
 <mujoco model="openarm_v20_articulated_cell">
-  <include file="scene_common.xml" />
-  <asset><model name="cell" file="assembly.xml"/></asset>
+  <include file="../scene_common.xml" />
+  <asset><model name="cell" file="../assembly.xml"/></asset>
 
   <default>
     <default class="fixture">

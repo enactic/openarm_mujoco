@@ -20,7 +20,7 @@ Articulated objects: a sliding drawer (prismatic) and a hinged cabinet door
 for either arm. (The turnable valve lives in valve_scene.xml.)
 -->
 <mujoco model="openarm_v20_articulated">
-  <compiler meshdir="../assets" angle="radian"/>
+  <compiler meshdir="../../assets" angle="radian"/>
 
   <default>
     <default class="fixture">
@@ -45,7 +45,7 @@ for either arm. (The turnable valve lives in valve_scene.xml.)
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="assembly.xml"/>
+    <model name="arm_pedestal" file="../assembly.xml"/>
   </asset>
 
   <worldbody>
@@ -117,7 +117,7 @@ for either arm. (The turnable valve lives in valve_scene.xml.)
     <weld name="grasp_left_door"    body1="openarm_left_ee_base_link"  body2="door"   active="false" solref="0.02 1"/>
   </equality>
 
-  <include file="../components/actuators/position.xml" />
+  <include file="../../components/actuators/position.xml" />
 
   <keyframe>
     <!-- nq = left arm(0-8) + right arm(9-17) + drawer(18) + door(19) = 20.
