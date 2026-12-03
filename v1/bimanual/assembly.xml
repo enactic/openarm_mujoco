@@ -16,50 +16,7 @@ limitations under the License.
 -->
 
 <mujoco model="openarm">
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3" />
-
-  <default>
-    <!-- <geom friction="0.0001" margin="0.0005" /> -->
-    <joint stiffness="0" ref="0.0" />
-    <default class="robot">
-      <!-- Armatures approximate motor rotor readouts * gear ratio squared (kg*m^2).
-           Damping references from motor readouts, assuming the same conversion (N*m*s/rad):
-           DM8009P ~0.13, DM4340 ~0.33, DM4310 ~0.03. Reference only; gearbox contributions
-           are unconfirmed. Arm damping follows the V2 model. -->
-      <default class="motor_DM8009">
-        <joint frictionloss="0.2" damping="1.0" armature="0.016" limited="true" type="hinge" />
-        <position forcelimited="true" forcerange="-40 40" ctrllimited="true" />
-      </default>
-      <default class="motor_DM4340">
-        <joint frictionloss="0.1" damping="0.9" armature="0.030" limited="true" type="hinge" />
-        <position forcelimited="true" forcerange="-27 27" ctrllimited="true" />
-      </default>
-      <default class="motor_DM4310">
-        <joint frictionloss="0.04" damping="0.9" armature="0.002" limited="true" type="hinge" />
-        <position forcelimited="true" forcerange="-7 7" ctrllimited="true" />
-      </default>
-      <default class="motor_finger">
-        <!-- Approximate linkage-reflected inertia, split between two coupled fingers: 0.566 kg each. -->
-        <joint type="slide" limited="true" damping="9" frictionloss="0" armature="0.566" />
-        <!-- Uniform bound over the stroke: DM4310 peak 7 Nm / V1 linkage max|dq/dtheta|. -->
-        <position forcelimited="true" forcerange="-150.75 150.75" ctrllimited="true" ctrlrange="-0.005 0.044" />
-      </default>
-      <default class="collision">
-        <geom material="collision_material" condim="3" conaffinity="1" priority="1" group="3"
-          solref="0.005 1" friction="1 0.01 0.01" />
-        <!-- <material name="collision_material" rgba="1 0 0 0.5" specular="0.2" shininess="0.1"/> -->
-        <equality solimp="0.99 0.999 1e-05" solref="0.005 1" />
-        <default class="fingertip">
-          <geom condim="4" />
-        </default>
-      </default>
-      <default class="visual">
-        <geom material="visualgeom" contype="0" conaffinity="0" group="2" />
-      </default>
-    </default>
-  </default>
-
-  <compiler angle="radian" meshdir="meshes" />
+  <compiler angle="radian" meshdir="../meshes" />
 
   <asset>
     <material name="default_material" rgba="0.7 0.7 0.7 1" />
@@ -449,34 +406,6 @@ limitations under the License.
       solimp="0.95 0.99 0.001" solref="0.005 1" />
   </equality>
 
-
-  <actuator>
-    <position name="left_joint1_ctrl" joint="openarm_left_joint1" class="motor_DM8009" kp="230" kv="2.7" ctrlrange="-3.490659 1.396263" />
-    <position name="left_joint2_ctrl" joint="openarm_left_joint2" class="motor_DM8009" kp="230" kv="2.7" ctrlrange="-3.3161253267948965 0.17453267320510335" />
-    <position name="left_joint3_ctrl" joint="openarm_left_joint3" class="motor_DM4340" kp="190" kv="2.2" ctrlrange="-1.570796 1.570796" />
-    <position name="left_joint4_ctrl" joint="openarm_left_joint4" class="motor_DM4340" kp="190" kv="2.2" ctrlrange="0 2.443461" />
-    <position name="left_joint5_ctrl" joint="openarm_left_joint5" class="motor_DM4310" kp="30" kv="1.5" ctrlrange="-1.570796 1.570796" />
-    <position name="left_joint6_ctrl" joint="openarm_left_joint6" class="motor_DM4310" kp="30" kv="1.5" ctrlrange="-0.785398 0.785398" />
-    <position name="left_joint7_ctrl" joint="openarm_left_joint7" class="motor_DM4310" kp="30" kv="1.5" ctrlrange="-1.570796 1.570796" />
-    <position name="left_finger1_ctrl" joint="openarm_left_finger_joint1" class="motor_finger" kp="5664" kv="113.3" />
-    <position name="right_joint1_ctrl" joint="openarm_right_joint1" class="motor_DM8009" kp="230" kv="2.7" ctrlrange="-1.396263 3.490659" />
-    <position name="right_joint2_ctrl" joint="openarm_right_joint2" class="motor_DM8009" kp="230" kv="2.7" ctrlrange="-0.17453267320510335 3.3161253267948965" />
-    <position name="right_joint3_ctrl" joint="openarm_right_joint3" class="motor_DM4340" kp="190" kv="2.2" ctrlrange="-1.570796 1.570796" />
-    <position name="right_joint4_ctrl" joint="openarm_right_joint4" class="motor_DM4340" kp="190" kv="2.2" ctrlrange="0 2.443461" />
-    <position name="right_joint5_ctrl" joint="openarm_right_joint5" class="motor_DM4310" kp="30" kv="1.5" ctrlrange="-1.570796 1.570796" />
-    <position name="right_joint6_ctrl" joint="openarm_right_joint6" class="motor_DM4310" kp="30" kv="1.5" ctrlrange="-0.785398 0.785398" />
-    <position name="right_joint7_ctrl" joint="openarm_right_joint7" class="motor_DM4310" kp="30" kv="1.5" ctrlrange="-1.570796 1.570796" />
-    <position name="right_finger1_ctrl" joint="openarm_right_finger_joint1" class="motor_finger" kp="5664" kv="113.3" />
-  </actuator>
-
-  <keyframe>
-    <!-- qpos: left[7+2 fingers], right[7+2 fingers]; ctrl: left[8], right[8]. -->
-    <key name="home"
-      qpos="0 0 0 1.570796 0 0 0 0.044 0.044
-            0 0 0 1.570796 0 0 0 0.044 0.044"
-      ctrl="0 0 0 1.570796 0 0 0 0.044
-            0 0 0 1.570796 0 0 0 0.044" />
-  </keyframe>
 
   <contact>
     <exclude body1="openarm_body_link0" body2="openarm_left_link0" />

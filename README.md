@@ -72,7 +72,7 @@ with zero arm torque, so the arms move under gravity when simulation runs.
 For v1 Bimanual Model (from the source checkout):
 
 ```bash
-openarm-mujoco-launch v1/scene.xml --keyframe home
+openarm-mujoco-launch v1/pedestal/pedestal.xml --keyframe home
 ```
 
 ## OpenArm MuJoCo Web
