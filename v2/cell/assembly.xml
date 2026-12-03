@@ -76,7 +76,6 @@ limitations under the License.
     <material name="zed_mount_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
     <material name="zed_mount_01_mat" rgba="1 0.949019608 0.909803922 1" specular="0.0" shininess="0.0" />
     <!-- <mesh name="body_link0_5" file="visual/cell/cover.obj"  scale="0.001 0.001 0.001"/> -->
-    <model name="bimanual" file="bimanual_assembly.xml"/>
     <!-- ZED Mini mesh: Stereolabs, Apache-2.0.
          Source: https://github.com/stereolabs/zed-ros2-description/tree/22468247c1653d08a1e213809f3e9ce76291487d -->
     <mesh name="zedm" file="visual/zed/zedm.stl" />
@@ -94,6 +93,22 @@ limitations under the License.
     <position name="lifter_ctrl" joint="openarm_cell_lifter_joint" class="lifter"
               kp="8000" kv="4000" ctrlrange="0 0.3"/>
   </actuator>
+
+  <!-- Keep Cell assets and the lifter actuator first to preserve their compiled indices. -->
+  <include file="../components/bimanual_common.xml" />
+
+  <asset>
+    <material name="cell_base_link_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="cell_base_link_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <mesh name="cell_base_link_left_00_y180" file="visual/arm/base_link_00_y180.obj" scale="1 -1 1" />
+    <mesh name="cell_base_link_left_01_y180" file="visual/arm/base_link_01_y180.obj" scale="1 -1 1" />
+    <mesh name="cell_base_link_left_collision_00" file="collision/arm/base_link_00_motor_left.stl" />
+    <mesh name="cell_base_link_left_collision_01" file="collision/arm/base_link_01_plate_left.stl" />
+    <mesh name="cell_base_link_right_00_y180" file="visual/arm/base_link_00_y180.obj" />
+    <mesh name="cell_base_link_right_01_y180" file="visual/arm/base_link_01_y180.obj" />
+    <mesh name="cell_base_link_right_collision_00" file="collision/arm/base_link_00_motor.stl" />
+    <mesh name="cell_base_link_right_collision_01" file="collision/arm/base_link_01_plate.stl" />
+  </asset>
 
   <worldbody>
     <frame name="cell_frame" pos="0 0 1.0075">
@@ -141,8 +156,23 @@ limitations under the License.
         <camera name="camera_ceiling" pos="0 0 0.037153506075353" xyaxes="0 1 0 1 0 0" fovy="52.9" resolution="960 600" />
       </frame>
       <body name="openarm_cell_lifter_link" pos="0.185 0 0.34">
-        <!-- Attach first to import the shared visual and collision defaults. -->
-        <attach model="bimanual" prefix="" />
+        <site name="arm_origin" pos="0 0 0" size="0.02" rgba="1 0.8 0 1" group="4" />
+        <body name="openarm_left_base_link" pos="0 0.03 0">
+          <inertial pos="-0.00253124 0.0258186 -2.70658e-05" quat="-1.46856942085e-06 0.70739772103 0.706815721259 2.1457591538e-05" mass="1.14323" diaginertia="0.00159935 0.00113608 0.000750542" />
+          <geom name="base_link_left_00" type="mesh" mesh="cell_base_link_left_00_y180" material="cell_base_link_00_mat" class="visual" />
+          <geom name="base_link_left_01" type="mesh" mesh="cell_base_link_left_01_y180" material="cell_base_link_01_mat" class="visual" />
+          <geom name="base_link_left_collision_00" type="mesh" mesh="cell_base_link_left_collision_00" quat="0 0 1 0" class="collision" />
+          <geom name="base_link_left_collision_01" type="mesh" mesh="cell_base_link_left_collision_01" quat="0 0 1 0" class="collision" />
+          <include file="../components/left_arm.xml" />
+        </body>
+        <body name="openarm_right_base_link" pos="0 -0.03 0">
+          <inertial pos="-0.00253124 -0.0258186 -2.70658e-05" quat="2.1457591538e-05 0.706815721259 0.70739772103 -1.46856942085e-06" mass="1.14323" diaginertia="0.00159935 0.00113608 0.000750542" />
+          <geom name="base_link_right_00" type="mesh" mesh="cell_base_link_right_00_y180" material="cell_base_link_00_mat" class="visual" />
+          <geom name="base_link_right_01" type="mesh" mesh="cell_base_link_right_01_y180" material="cell_base_link_01_mat" class="visual" />
+          <geom name="base_link_right_collision_00" type="mesh" mesh="cell_base_link_right_collision_00" quat="0 0 1 0" class="collision" />
+          <geom name="base_link_right_collision_01" type="mesh" mesh="cell_base_link_right_collision_01" quat="0 0 1 0" class="collision" />
+          <include file="../components/right_arm.xml" />
+        </body>
         <geom name="body_lifter" type="mesh" mesh="cell_carriage" material="cell_carriage_mat" class="cell_visual" />
         <body name="openarm_body_zed_support_base_link" pos="0.03 0 0.046">
           <!-- Mount mass properties from openarm_description; camera inertia is not specified separately there. -->
