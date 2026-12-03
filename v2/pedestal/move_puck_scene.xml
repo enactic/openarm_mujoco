@@ -40,7 +40,7 @@ puck can be pushed to a goal with the closed gripper, or grasped and placed
       markrgb="0.6 0.6 0.6" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="openarm_pedestal.xml"/>
+    <model name="arm_pedestal" file="assembly.xml"/>
   </asset>
 
   <worldbody>

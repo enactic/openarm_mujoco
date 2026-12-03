@@ -34,7 +34,7 @@ limitations under the License.
       markrgb="0.8 0.8 0.8" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
 
-    <model name="arm_pedestal" file="openarm_pedestal.xml"/>
+    <model name="arm_pedestal" file="assembly.xml"/>
   </asset>
 
   <worldbody>
