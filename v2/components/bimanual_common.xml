@@ -121,7 +121,12 @@ limitations under the License.
     <mesh name="ee_base_link_left_00" content_type="model/obj" file="visual/gripper/ee_base_link_00.obj" scale="1 -1 1" />
     <mesh name="ee_base_link_left_01" content_type="model/obj" file="visual/gripper/ee_base_link_01.obj" scale="1 -1 1" />
     <mesh name="ee_base_link_left_02" content_type="model/obj" file="visual/gripper/ee_base_link_02.obj" scale="1 -1 1" />
-    <mesh name="ee_base_link_left_collision_00" content_type="model/stl" file="collision/gripper/ee_base_link_left.stl" />
+    <mesh name="ee_base_link_left_collision_00" content_type="model/stl" file="collision/gripper/ee_base_link_00_housing0_left.stl" />
+    <mesh name="ee_base_link_left_collision_01" content_type="model/stl" file="collision/gripper/ee_base_link_01_housing1_left.stl" />
+    <mesh name="ee_base_link_left_collision_02" content_type="model/stl" file="collision/gripper/ee_base_link_02_housing2_left.stl" />
+    <mesh name="ee_base_link_left_collision_03" content_type="model/stl" file="collision/gripper/ee_base_link_03_gusset_left.stl" />
+    <mesh name="ee_base_link_left_collision_04" content_type="model/stl" file="collision/gripper/ee_base_link_04_bar_left.stl" />
+    <mesh name="ee_base_link_left_collision_05" content_type="model/stl" file="collision/gripper/ee_base_link_05_flange_left.stl" />
     <mesh name="finger_inner_left_00" content_type="model/obj" file="visual/gripper/finger_inner_00.obj" scale="1 -1 1" />
     <mesh name="finger_inner_left_01" content_type="model/obj" file="visual/gripper/finger_inner_01.obj" scale="1 -1 1" />
     <mesh name="finger_inner_left_02" content_type="model/obj" file="visual/gripper/finger_inner_02.obj" scale="1 -1 1" />
@@ -192,7 +197,12 @@ limitations under the License.
     <mesh name="b0495_pcb" content_type="model/obj" file="visual/camera/b0495_pcb.obj" />
     <mesh name="b0495_base_plate" content_type="model/obj" file="visual/camera/b0495_base_plate.obj" />
     <mesh name="b0495_lens" content_type="model/obj" file="visual/camera/b0495_lens.obj" />
-    <mesh name="ee_base_link_right_collision_00" content_type="model/stl" file="collision/gripper/ee_base_link.stl" />
+    <mesh name="ee_base_link_right_collision_00" content_type="model/stl" file="collision/gripper/ee_base_link_00_housing0.stl" />
+    <mesh name="ee_base_link_right_collision_01" content_type="model/stl" file="collision/gripper/ee_base_link_01_housing1.stl" />
+    <mesh name="ee_base_link_right_collision_02" content_type="model/stl" file="collision/gripper/ee_base_link_02_housing2.stl" />
+    <mesh name="ee_base_link_right_collision_03" content_type="model/stl" file="collision/gripper/ee_base_link_03_gusset.stl" />
+    <mesh name="ee_base_link_right_collision_04" content_type="model/stl" file="collision/gripper/ee_base_link_04_bar.stl" />
+    <mesh name="ee_base_link_right_collision_05" content_type="model/stl" file="collision/gripper/ee_base_link_05_flange.stl" />
     <mesh name="finger_inner_right_00" content_type="model/obj" file="visual/gripper/finger_inner_00.obj" />
     <mesh name="finger_inner_right_01" content_type="model/obj" file="visual/gripper/finger_inner_01.obj" />
     <mesh name="finger_inner_right_02" content_type="model/obj" file="visual/gripper/finger_inner_02.obj" />
