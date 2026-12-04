@@ -87,6 +87,11 @@ limitations under the License.
                 <geom name="ee_base_link_left_01" pos="0.0205 0 0" type="mesh" mesh="ee_base_link_left_01" class="visual" material="ee_base_link_01_mat" />
                 <geom name="ee_base_link_left_02" pos="0.0205 0 0" type="mesh" mesh="ee_base_link_left_02" class="visual" material="ee_base_link_02_mat" />
                 <geom name="ee_base_link_left_collision_00" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_00" class="collision" />
+                <geom name="ee_base_link_left_collision_01" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_01" class="collision" />
+                <geom name="ee_base_link_left_collision_02" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_02" class="collision" />
+                <geom name="ee_base_link_left_collision_03" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_03" class="collision" />
+                <geom name="ee_base_link_left_collision_04" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_04" class="collision" />
+                <geom name="ee_base_link_left_collision_05" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_05" class="collision" />
                 <!-- legacy frame (original MuJoCo): pos="0.023 0.0182 -0.10236" euler="-0.366519 0.22689 -1.5708".
                      legacy frame (unshifted CAD/Isaac): pos="0.0218353 0.024136 -0.086895" quat="0.676215661106 -0.206761341879 -0.049327479509 -0.705371481522".
                      Manually shifted 16 mm forward after real-image comparison; further calibration required. -->
