@@ -2,8 +2,7 @@
 
 ## Mirrored collision meshes
 
-V1 uses six pre-mirrored arm collision meshes, and V2 uses 16 pre-mirrored
-arm and gripper collision meshes, as a temporary
+V1 arm collisions and V2 arm and gripper collisions use pre-mirrored STL files as a temporary
 workaround for [MuJoCo #3604](https://github.com/google-deepmind/mujoco/issues/3604).
 Negative mesh scale can produce inward convex polygon normals and incorrect
 contacts. All V1/V2 collision assets load with positive scale.
