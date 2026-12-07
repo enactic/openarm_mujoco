@@ -22,14 +22,8 @@ winding. Joint/control parameters retain their existing definitions.
 
 ## How to release
 
-1. Update `project.version` in `pyproject.toml` in a pull request and merge it into `master` after CI passes.
-2. In a clone whose `origin` is `git@github.com:enactic/openarm_mujoco.git`, fetch and check out that merge commit.
-3. Set `VERSION` to the merged version and run the tag step from that checkout:
-
-   ```bash
-   RELEASE_PULL=no RELEASE_BUMP_VERSION=no dev/release.sh "${VERSION:?set VERSION to the merged version}"
-   ```
-
-The tag triggers the [Package workflow](../.github/workflows/package.yaml). Verify the
-[GitHub Release](https://github.com/enactic/openarm_mujoco/releases) and the
-[PyPI release](https://pypi.org/project/openarm-mujoco/) when it completes.
+```bash
+git clone git@github.com:enactic/openarm_mujoco.git
+cd openarm_mujoco
+dev/release.sh ${VERSION} # e.g. dev/release.sh 1.0.0
+```
