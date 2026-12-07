@@ -39,8 +39,7 @@ def main() -> int:
     parser.add_argument(
         "--keyframe",
         "-k",
-        default="home",
-        help="Name of keyframe to load as initial state",
+        help="Initial keyframe (default: home if present, otherwise the model pose)",
     )
     parser.add_argument(
         "--static",
@@ -72,30 +71,29 @@ def main() -> int:
     model = mujoco.MjModel.from_xml_path(xml_path)
     data = mujoco.MjData(model)
 
-    if args.keyframe is not None:
-        key_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, args.keyframe)
-        if key_id == -1:
-            print(
-                f"Error: keyframe '{args.keyframe}' not found in model.",
-                file=sys.stderr,
-            )
-            return 2
+    key_name = args.keyframe if args.keyframe is not None else "home"
+    key_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, key_name)
+    if key_id >= 0:
         mujoco.mj_resetDataKeyframe(model, data, key_id)
-        # intvelocity shares the position feedback law but takes a setpoint rate.
-        for i in range(model.nu):
-            gain = model.actuator_gainprm[i, 0]
-            if (
-                model.actuator_trntype[i] == mujoco.mjtTrn.mjTRN_JOINT
-                and model.actuator_dyntype[i] != mujoco.mjtDyn.mjDYN_INTEGRATOR
-                and model.actuator_gaintype[i] == mujoco.mjtGain.mjGAIN_FIXED
-                and model.actuator_biastype[i] == mujoco.mjtBias.mjBIAS_AFFINE
-                and gain > 0
-                and model.actuator_biasprm[i, 1] == -gain
-            ):
-                joint_id = model.actuator_trnid[i, 0]
-                data.ctrl[i] = data.qpos[model.jnt_qposadr[joint_id]]
+    elif args.keyframe is not None:
+        print(f"Error: keyframe '{key_name}' not found in model.", file=sys.stderr)
+        return 2
 
-        mujoco.mj_forward(model, data)
+    # intvelocity shares the position feedback law but takes a setpoint rate.
+    for i in range(model.nu):
+        gain = model.actuator_gainprm[i, 0]
+        if (
+            model.actuator_trntype[i] == mujoco.mjtTrn.mjTRN_JOINT
+            and model.actuator_dyntype[i] != mujoco.mjtDyn.mjDYN_INTEGRATOR
+            and model.actuator_gaintype[i] == mujoco.mjtGain.mjGAIN_FIXED
+            and model.actuator_biastype[i] == mujoco.mjtBias.mjBIAS_AFFINE
+            and gain > 0
+            and model.actuator_biasprm[i, 1] == -gain
+        ):
+            joint_id = model.actuator_trnid[i, 0]
+            data.ctrl[i] = data.qpos[model.jnt_qposadr[joint_id]]
+
+    mujoco.mj_forward(model, data)
 
     if not args.walls:
         wall_names = [
