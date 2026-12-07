@@ -95,11 +95,11 @@ limitations under the License.
                 <!-- legacy frame (original MuJoCo): pos="0.023 -0.0182 -0.10236" euler="0.366519 0.22689 -1.5708".
                      legacy frame (unshifted CAD/Isaac): pos="0.0218353 -0.024136 -0.086895" quat="0.705371481522 0.049327479509 0.206761341879 -0.676215661106".
                      Manually shifted 16 mm forward after real-image comparison; further calibration required. -->
-                <frame name="openarm_right_camera_base_link" pos="0.0265937508447 -0.0315226540379 -0.0676524992875" quat="0.181064117632 -0.976934400345 -0.02062949392 0.111307621975">
+                <frame name="openarm_right_camera_base_link" pos="0.0258056349739 -0.0302992910802 -0.0708394678625" quat="0.181064117632 -0.976934400345 -0.02062949392 0.111307621975">
                   <geom name="camera_right_pcb" type="mesh" mesh="b0495_pcb" class="visual" material="b0495_pcb_mat" />
                   <geom name="camera_right_base_plate" type="mesh" mesh="b0495_base_plate" class="visual" material="b0495_base_plate_mat" />
                   <geom name="camera_right_lens" type="mesh" mesh="b0495_lens" class="visual" material="b0495_lens_mat" />
-                  <camera name="camera_wrist_right" pos="0 0 0.037153506075353" xyaxes="0 1 0 1 0 0" fovy="52.9" resolution="960 600" />
+                  <camera name="camera_wrist_right" pos="0 0 0.033650006075353" xyaxes="0 1 0 1 0 0" fovy="52.9" resolution="960 600" />
                 </frame>
                 <site name="right_ee_control_point" pos="0.0 0.0 0.0" size="0.01" rgba="1 0 0 1" />
                 <body name="openarm_right_ee_inner_finger" pos="-0.00143 0.018 -0.068">
