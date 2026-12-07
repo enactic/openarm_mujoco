@@ -41,25 +41,20 @@ loads live in `web/`. `three` and `@mujoco/mujoco` (including
 that `index.html` builds at runtime from `web/package-lock.json` — the
 lockfile is the single source for dependency versions, shared with the
 tests below. Any static file server works and no npm install is needed
-to run the page. Serve the **repository root** (the page fetches models
-from `v2/`):
+to run the page. From the repository root, run:
 
 ```sh
-npm run serve  # node serve.mjs: serves the repo root on port 8080
-# then open http://localhost:8080/
+npm --prefix web run serve
 ```
 
-`npm install` is only needed for the tests below (it pulls the same
-pinned `three` / `@mujoco/mujoco` versions for Node, plus Playwright).
+Open <http://localhost:8080/>. The default Web scene is the Cell task demo.
 
 Drive the arms with the keyboard (same bindings and semantics as
 [dora-openarm-keyboard](https://github.com/enactic/dora-openarm-keyboard):
 hold to move, hold Shift to rotate instead (in the tool frame), `0` to
 walk back home, and losing tab focus releases every held key).
 `keymap.js` and `teleop.js` are based on dora-openarm-keyboard's
-`keymap.py` and `teleop.py`. The home pose matches the model (`0.216 ±0.1525
--0.22`, rpy `0 -90 0` in the `arm_origin` frame); the simulation starts
-from the IK solution of that pose.
+`keymap.py` and `teleop.py`.
 
 | Category | Keys | Alone | With Shift |
 |---|---|---|---|
@@ -163,11 +158,12 @@ self-signed one is enough (the headset browser shows a warning to step
 through under "Advanced"):
 
 ```sh
+cert_dir=$(mktemp -d)
 name=$(hostname).local  # a name the headset can resolve
 openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
   -subj "/CN=${name}" -addext "subjectAltName=DNS:${name}" \
-  -keyout server.key -out server.crt
-TLS_CERTIFICATE_FILE=server.crt TLS_KEY_FILE=server.key npm run serve
+  -keyout "$cert_dir/server.key" -out "$cert_dir/server.crt"
+TLS_CERTIFICATE_FILE="$cert_dir/server.crt" TLS_KEY_FILE="$cert_dir/server.key" npm --prefix web run serve
 # then open https://${name}:8080/ in the headset
 ```
 
@@ -177,10 +173,14 @@ on Wi-Fi downloads a scene once.
 
 ## Tests
 
+From the repository root with Node.js 24:
+
 ```sh
-npm test              # node:test-based headless tests: IK convergence,
-                      # teleop semantics, every scene loading, and the
-                      # WebXR pipeline (pose mapping, smoothing, calibration)
-npm run test:browser  # Playwright end-to-end test (starts serve.mjs itself);
-                      # first run: npx playwright install chromium
+cd web
+npm ci
+npm test
+npx playwright install chromium
+npm run test:browser
 ```
+
+The Node tests exercise IK, teleoperation, scene loading and WebXR. Playwright starts the local server for the browser tests.

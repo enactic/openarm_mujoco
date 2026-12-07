@@ -1,85 +1,65 @@
 # MuJoCo Description Files (MJCF) for OpenArm
-<img height="546" alt="image" src="media/v2.png" />
+MuJoCo models for the OpenArm V2 and V1 robots, with position and torque control scenes.
+The repository also includes the earlier v0.3 models.
 
-This repository contains assets for OpenArm v2 (above), Cell, v1 and v0.3 (below) simulation in MuJoCo.
+**[Try the V2 robot in your browser](https://enactic.github.io/openarm_mujoco/)** with keyboard or WebXR controls.
+See the [Web guide](web/README.md) for key bindings and local hosting.
 
-## Usage
+<img height="546" alt="OpenArm V2 dual-arm robot" src="media/v2.png" />
 
-To install a release with pip in a virtual environment:
+## Run the V2 Cell locally
+
+With Python 3.10 or later, install the package and launch the viewer:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install openarm-mujoco
-```
-
-For the example using `uv`, install [uv](https://docs.astral.sh/uv/getting-started/installation/),
-then choose one installation method:
-
-For editable development, run from this repository's source checkout:
-
-```bash
-uv sync
-source .venv/bin/activate
-```
-
-As a dependency in another uv project:
-
-```bash
-uv add openarm-mujoco
-source .venv/bin/activate
-```
-
-To try a release in a separate directory:
-
-```bash
-uv venv
-source .venv/bin/activate
-uv pip install openarm-mujoco
-```
-
-To test a specific wheel, replace the package name with its `.whl` file path.
-
-Launch the OpenArm v2 Cell simulation:
-
-```bash
 openarm-mujoco-launch
 ```
 
-Without White Sheet:
+The default scene is the V2 Cell. Use `--walls` to enable its enclosure collisions
+or `--no-sheet` to hide the white sheet while keeping its collision surface.
+
+## Choose a scene
+
+PyPI installs the V2 assets. For V1 and v0.3, use a source checkout.
+The following paths are relative to the repository root.
+
+| Model | Position control | Direct arm torque |
+| --- | --- | --- |
+| V2 Cell | [cell.xml](v2/cell/cell.xml) | — |
+| V2 pedestal | [pedestal.xml](v2/pedestal/pedestal.xml) | [pedestal_effort.xml](v2/pedestal/pedestal_effort.xml) |
+| V2 standalone dual arm | [bimanual.xml](v2/bimanual/bimanual.xml) | — |
+| V1 pedestal | [pedestal.xml](v1/pedestal/pedestal.xml) | [pedestal_effort.xml](v1/pedestal/pedestal_effort.xml) |
+| V1 single arm | [single.xml](v1/single/single.xml) | [single_effort.xml](v1/single/single_effort.xml) |
+
+To run a scene from a checkout using [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-openarm-mujoco-launch --no-sheet
+uv sync
+uv run openarm-mujoco-launch v1/pedestal/pedestal.xml
 ```
 
-With Wall Collisions:
+The legacy [V1 bimanual entry](v1/openarm_bimanual.xml) opens the floorless dual-arm model used in older tutorials. The V1 pedestal command above adds a floor and lights.
 
-```bash
-openarm-mujoco-launch --walls
-```
+The `_effort.xml` scenes accept arm torque in N·m and gripper position targets.
+For a custom scene, see how the pedestal entries above include their actuators.
+Task scenes are grouped under [Cell](v2/cell/task_scenes/) and [pedestal](v2/pedestal/task_scenes/).
+For the standalone dual arm, you can also load its MJCF directly in MuJoCo.
+The installed Python helper `openarm_mujoco.v2.openarm_bimanual_xml()` resolves its path.
 
-From a source checkout, for example:
+## View collisions in the native viewer
 
-```bash
-openarm-mujoco-launch v1/pedestal/pedestal.xml
-openarm-mujoco-launch v2/pedestal/pedestal_effort.xml  # arm torque (N·m), gripper position
-```
+Under **Group Enable → Geom groups**, enable the collision group for the part you want to inspect.
+Toggle its visual group to see the collisions underneath.
 
-V1 single-arm entries moved to [single/](v1/single/) and dual-arm entries to [pedestal/](v1/pedestal/).
-When assembling a custom scene, select the position or effort actuator file for your model as shown in the [V1](v1/pedestal/pedestal_effort.xml) and [V2](v2/pedestal/pedestal_effort.xml) pedestal entries.
+| Part | Visual group | Collision group |
+| --- | --- | --- |
+| Robot arms and grippers | 2 | 3 |
+| Cell enclosure and lift structure | 1 | 4 |
 
-## OpenArm MuJoCo Web
-
-[OpenArm MuJoCo Web](web/README.md) runs these models right in the
-browser (MuJoCo WASM + three.js, no installation): open
-<https://enactic.github.io/openarm_mujoco/>, or serve the repository
-root locally (`npm run serve` in `web/`) and open
-<http://localhost:8080/>. Drive the arms by keyboard or sliders; see
-[web/README.md](web/README.md) for details.
-
-## Collision Visualization
-- To view collision meshes, activate `Rendering`>`Model Elements`>`Convex Hull` and `Group Enable`>`Geom groups`>`Geom 3` in the left sidebar
-- It may also help to hide the visual meshes by deselecting `Geom 2`
+Enable **Rendering → Model Elements → Convex Hull** to see the hulls used for mesh contacts.
 
 ## Related links
 
@@ -89,19 +69,12 @@ root locally (`npm run serve` in `web/`) and open
 
 ## Pull request and preview
 
-You can enable preview on your fork by the following:
+To publish a preview from your fork, select **GitHub Actions** in **Settings → Pages**.
+Under **Settings → Environments → github-pages**, allow deployments from the branch you push.
+Open `https://YOUR_GITHUB_ACCOUNT.github.io/openarm_mujoco/` after the Pages deployment succeeds.
+This URL shows the latest deployment from that fork.
 
-1. Enable GitHub Pages on your fork:
-   1. Open https://github.com/${YOUR_GITHUB_ACCOUNT}/openarm_mujoco/settings/pages
-   2. Select "GitHub Actions" as "Source"
-2. Accept publishing GitHub Pages from all branches on your fork:
-   1. Open https://github.com/${YOUR_GITHUB_ACCOUNT}/openarm_mujoco/settings/environments
-   2. Select the "github-pages" environment
-   3. Change the default "Deployment branches and tags" rule:
-      1. Press the "Edit" button
-      2. Change the "Name pattern" to `*` from `main`
-
-You can preview your changes at https://${YOUR_GITHUB_ACCOUNT}.github.io/openarm_mujoco/ .
+For test commands and patch submissions, see [Contributing](CONTRIBUTING.md).
 
 ## License
 

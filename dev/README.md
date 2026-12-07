@@ -2,8 +2,7 @@
 
 ## Mirrored collision meshes
 
-V1 uses six pre-mirrored arm collision meshes, and V2 uses 16 pre-mirrored
-arm and gripper collision meshes, as a temporary
+V1 arm collisions and V2 arm and gripper collisions use pre-mirrored STL files as a temporary
 workaround for [MuJoCo #3604](https://github.com/google-deepmind/mujoco/issues/3604).
 Negative mesh scale can produce inward convex polygon normals and incorrect
 contacts. All V1/V2 collision assets load with positive scale.
@@ -23,8 +22,14 @@ winding. Joint/control parameters retain their existing definitions.
 
 ## How to release
 
-```bash
-git clone git@github.com:enactic/openarm_mujoco.git
-cd openarm_mujoco
-dev/release.sh ${VERSION} # e.g. dev/release.sh 1.0.0
-```
+1. Update `project.version` in `pyproject.toml` in a pull request and merge it into `master` after CI passes.
+2. In a clone whose `origin` is `git@github.com:enactic/openarm_mujoco.git`, fetch and check out that merge commit.
+3. Set `VERSION` to the merged version and run the tag step from that checkout:
+
+   ```bash
+   RELEASE_PULL=no RELEASE_BUMP_VERSION=no dev/release.sh "${VERSION:?set VERSION to the merged version}"
+   ```
+
+The tag triggers the [Package workflow](../.github/workflows/package.yaml). Verify the
+[GitHub Release](https://github.com/enactic/openarm_mujoco/releases) and the
+[PyPI release](https://pypi.org/project/openarm-mujoco/) when it completes.
