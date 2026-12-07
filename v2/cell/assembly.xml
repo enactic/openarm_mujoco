@@ -150,11 +150,11 @@ limitations under the License.
       <!-- legacy frame (original MuJoCo, Cell base): pos="0.245 0 0.795" xyaxes="0 -1 0 1 0 0".
            legacy frame (unshifted CAD/Isaac): pos="0.526165063509461 0 0.737346493924647", same xyaxes.
            Manually shifted 16 mm forward after real-image comparison; further calibration required. -->
-      <frame name="openarm_cell_ceiling_camera_base_link" pos="0.526165063509461 0 0.7585" quat="0 1 0 0">
+      <frame name="openarm_cell_ceiling_camera_base_link" pos="0.526165063509461 0 0.7549965" quat="0 1 0 0">
         <geom name="cell_vis_cam_pcb" type="mesh" mesh="cell_cam_pcb" material="cell_cam_pcb_mat" class="cell_visual" />
         <geom name="cell_vis_cam_base_plate" type="mesh" mesh="cell_cam_base_plate" material="cell_cam_base_plate_mat" class="cell_visual" />
         <geom name="cell_vis_cam_lens" type="mesh" mesh="cell_cam_lens" material="cell_cam_lens_mat" class="cell_visual" />
-        <camera name="camera_ceiling" pos="0 0 0.037153506075353" xyaxes="0 1 0 1 0 0" fovy="52.9" resolution="960 600" />
+        <camera name="camera_ceiling" pos="0 0 0.033650006075353" xyaxes="0 1 0 1 0 0" fovy="52.9" resolution="960 600" />
       </frame>
       <body name="openarm_cell_lifter_link" pos="0.185 0 0.34">
         <site name="arm_origin" pos="0 0 0" size="0.02" rgba="1 0.8 0 1" group="4" />
