@@ -94,6 +94,23 @@ class LaunchTests(unittest.TestCase):
         np.testing.assert_allclose(data.qpos, [0.3])
         np.testing.assert_allclose(data.ctrl, [1, 1, 1])
 
+    def test_implicit_home_falls_back_to_model_pose(self):
+        self.model = mujoco.MjModel.from_xml_string("""
+            <mujoco>
+              <worldbody><body><joint ref="15"/>
+                <geom type="sphere" size="0.1"/>
+              </body></worldbody>
+              <keyframe><key name="alternate" qpos="0.7"/></keyframe>
+            </mujoco>
+        """)
+        with patch.object(launch.mujoco.viewer, "launch") as managed:
+            self.assertEqual(self.invoke(), 0)
+            _, data = managed.call_args.args
+            np.testing.assert_allclose(data.qpos, self.model.qpos0)
+            self.assertEqual(self.invoke("-k", "alternate"), 0)
+            _, data = managed.call_args.args
+            np.testing.assert_allclose(data.qpos, [0.7])
+
     def test_missing_keyframe_does_not_launch(self):
         with (
             patch.object(launch.mujoco.viewer, "launch") as managed,
