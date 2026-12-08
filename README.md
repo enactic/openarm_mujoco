@@ -52,7 +52,7 @@ The installed Python helper `openarm_mujoco.v2.openarm_bimanual_xml()` resolves 
 ## Optional ROS 2 topic control
 
 The [ROS 2 example](example/ros_bridge.py) provides topic control for a local MuJoCo simulation.
-Integration with the `ros2_control` plugin is under development.
+OpenArm is integrating the official [mujoco_ros2_control](https://github.com/ros-controls/mujoco_ros2_control) plugin in the [openarm_ros2](https://github.com/enactic/openarm_ros2) repository.
 
 From the repository root, choose one of these options.
 
