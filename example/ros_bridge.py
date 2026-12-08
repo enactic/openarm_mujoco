@@ -23,8 +23,8 @@ import mujoco
 import mujoco.viewer
 import numpy as np
 
-from . import openarm_pedestal_xml
-from .launch import initialize_pose, is_position_servo
+from openarm_mujoco.v2 import openarm_pedestal_xml
+from openarm_mujoco.v2.launch import initialize_pose, is_position_servo
 
 
 def _arm_actuator(model, name):
@@ -152,7 +152,7 @@ def main():
         parser.exit(
             2,
             f"Missing ROS 2 dependency ({error.name}). "
-            "Install 'openarm-mujoco[ros2]' or source your ROS 2 environment.\n",
+            "Install '.[ros2]' from the repository root or source your ROS 2 environment.\n",
         )
 
     args = parser.parse_args(remove_ros_args()[1:])

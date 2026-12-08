@@ -45,7 +45,6 @@ Repository = "https://github.com/enactic/openarm_mujoco.git"
 
 [project.scripts]
 openarm-mujoco-launch = "openarm_mujoco.v2.launch:main"
-openarm-mujoco-ros = "openarm_mujoco.v2.ros_bridge:main"
 
 [dependency-groups]
 dev = [

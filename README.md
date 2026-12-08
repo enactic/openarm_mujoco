@@ -51,7 +51,7 @@ The installed Python helper `openarm_mujoco.v2.openarm_bimanual_xml()` resolves 
 
 ## Optional ROS 2 topic control
 
-A simple ROS 2 node provides topic control with a local MuJoCo simulation.
+The [ROS 2 example](example/ros_bridge.py) provides topic control for a local MuJoCo simulation.
 Integration with the `ros2_control` plugin is under development.
 
 From the repository root, choose one of these options.
@@ -62,7 +62,7 @@ From the repository root, choose one of these options.
   # To reuse Ubuntu's ROS 2 bindings in a compatible Python environment (Jazzy example):
   # source /opt/ros/jazzy/setup.bash
   python -m pip install .
-  openarm-mujoco-ros
+  python example/ros_bridge.py
   ```
 
 - **Standalone venv.** In a shell without system ROS sourced, reuse the `.venv` from the local installation above.
@@ -71,20 +71,19 @@ From the repository root, choose one of these options.
   ```bash
   source .venv/bin/activate
   python -m pip install '.[ros2]'
-  openarm-mujoco-ros
+  python example/ros_bridge.py
   ```
 
-- **With uv.** In a shell without system ROS sourced, install the node as a tool. Its ROS dependencies live in a separate environment, so running `uv sync` in your project leaves them intact.
+- **With uv.** In a shell without system ROS sourced, run the example in an isolated environment.
 
   ```bash
-  uv tool install '.[ros2]'
-  openarm-mujoco-ros
+  uv run --isolated --extra ros2 python example/ros_bridge.py
   ```
 
 These commands open the V2 pedestal viewer. To use another [scene](#choose-a-scene), pass its XML path. For example:
 
 ```bash
-openarm-mujoco-ros v2/pedestal/pedestal_effort.xml --headless
+python example/ros_bridge.py v2/pedestal/pedestal_effort.xml --headless
 ```
 
 Publish a `std_msgs/msg/Float64MultiArray` with seven values in J1–J7 order. The scene's actuators select the command topic:

@@ -22,8 +22,8 @@ import unittest
 import mujoco
 import numpy as np
 
+from example.ros_bridge import ArmSimulation
 from openarm_mujoco.v2 import openarm_pedestal_xml
-from openarm_mujoco.v2.ros_bridge import ArmSimulation
 
 
 class ArmCommandTests(unittest.TestCase):
