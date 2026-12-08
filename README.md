@@ -93,7 +93,7 @@ Publish a `std_msgs/msg/Float64MultiArray` with seven values in J1–J7 order. T
 | Position | `SIDE_forward_position_controller/commands` | `forward_position_controller/commands` | rad |
 | Torque | `SIDE_forward_torque_controller/commands` | `forward_torque_controller/commands` | N·m |
 
-Each arm holds its last command. Position targets use the actuator's enabled `ctrlrange`. The grippers hold their initial targets.
+Each arm holds its last command. Position and torque commands use only the actuator's enabled `ctrlrange`. MuJoCo applies force limits during simulation. The grippers hold their initial targets.
 Torque scenes start at zero arm torque and move under gravity. Send seven zeros to release torque. The caller supplies any PD or gravity compensation.
 
 `joint_states` reports simulated position, velocity and actuator effort at 100 Hz of simulation time by default (`--state-rate HZ`).

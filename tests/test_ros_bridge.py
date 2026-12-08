@@ -88,7 +88,7 @@ class ArmCommandTests(unittest.TestCase):
         model.actuator_ctrllimited[0] = False
         self.assertEqual(_arm_actuator(model, "j"), (0, "position", -np.inf, np.inf))
 
-    def test_motor_limits_come_from_the_model(self):
+    def test_torque_commands_use_only_enabled_actuator_ctrlrange(self):
         model = mujoco.MjModel.from_xml_string("""
             <mujoco>
               <worldbody><body><joint name="j" range="-1 1" actuatorfrcrange="-6 8"/>
@@ -97,4 +97,13 @@ class ArmCommandTests(unittest.TestCase):
               <actuator><motor joint="j" ctrlrange="-9 10" forcerange="-7 4"/></actuator>
             </mujoco>
         """)
-        self.assertEqual(_arm_actuator(model, "j"), (0, "torque", -6, 4))
+        self.assertEqual(_arm_actuator(model, "j"), (0, "torque", -9, 10))
+        data = mujoco.MjData(model)
+        for command, actuator_force, joint_torque in ((10, 4, 4), (-9, -7, -6)):
+            data.ctrl[0] = command
+            mujoco.mj_forward(model, data)
+            self.assertEqual(data.ctrl[0], command)
+            self.assertEqual(data.actuator_force[0], actuator_force)
+            self.assertEqual(data.qfrc_actuator[0], joint_torque)
+        model.actuator_ctrllimited[0] = False
+        self.assertEqual(_arm_actuator(model, "j"), (0, "torque", -np.inf, np.inf))

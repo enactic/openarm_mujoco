@@ -54,16 +54,8 @@ def _arm_actuator(model, name):
         and model.actuator_biastype[actuator] == mujoco.mjtBias.mjBIAS_NONE
     ):
         mode = "torque"
-        if model.actuator_forcelimited[actuator]:
-            a, b = model.actuator_forcerange[actuator]
-            low, high = max(low, a), min(high, b)
-        if model.jnt_actfrclimited[joint]:
-            a, b = model.jnt_actfrcrange[joint]
-            low, high = max(low, a), min(high, b)
     else:
         raise ValueError(f"Expected a position servo or direct torque motor for {name}")
-    if low > high:
-        raise ValueError(f"Inconsistent command limits for {name}")
     return actuator, mode, low, high
 
 
