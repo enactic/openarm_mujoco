@@ -74,10 +74,11 @@ From the repository root, choose one of these options.
   openarm-mujoco-ros
   ```
 
-- **With uv**, install the extra and launch in one command:
+- **With uv.** In a shell without system ROS sourced, install the node as a tool. Its ROS dependencies live in a separate environment, so running `uv sync` in your project leaves them intact.
 
   ```bash
-  uv run --extra ros2 openarm-mujoco-ros
+  uv tool install '.[ros2]'
+  openarm-mujoco-ros
   ```
 
 These commands open the V2 pedestal viewer. To use another [scene](#choose-a-scene), pass its XML path. For example:
