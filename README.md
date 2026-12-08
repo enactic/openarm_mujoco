@@ -74,10 +74,10 @@ From the repository root, choose one of these options.
   python example/ros_bridge.py
   ```
 
-- **With uv.** In a shell without system ROS sourced, run the example in an isolated environment.
+- **With uv.** In a shell without system ROS sourced, use the project environment. This command installs the ROS 2 extra and starts the example:
 
   ```bash
-  uv run --isolated --extra ros2 python example/ros_bridge.py
+  uv run --extra ros2 python example/ros_bridge.py
   ```
 
 These commands open the V2 pedestal viewer. To use another [scene](#choose-a-scene), pass its XML path. For example:
