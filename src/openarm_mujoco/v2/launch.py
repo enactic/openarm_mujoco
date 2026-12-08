@@ -27,6 +27,35 @@ import openarm_mujoco.v2 as openarm_mujoco
 _DEFAULT_SCENE = openarm_mujoco.openarm_cell_xml()
 
 
+def is_position_servo(model, i):
+    """Identify joint position servos, excluding integrated velocity actuators."""
+    gain = model.actuator_gainprm[i, 0]
+    return (
+        model.actuator_trntype[i] == mujoco.mjtTrn.mjTRN_JOINT
+        and model.actuator_dyntype[i] != mujoco.mjtDyn.mjDYN_INTEGRATOR
+        and model.actuator_gaintype[i] == mujoco.mjtGain.mjGAIN_FIXED
+        and model.actuator_biastype[i] == mujoco.mjtBias.mjBIAS_AFFINE
+        and gain > 0
+        and model.actuator_biasprm[i, 1] == -gain
+    )
+
+
+def initialize_pose(model, data, keyframe):
+    """Load the initial pose and set position servos to the initial joint positions."""
+    key_name = keyframe if keyframe is not None else "home"
+    key_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, key_name)
+    if key_id >= 0:
+        mujoco.mj_resetDataKeyframe(model, data, key_id)
+    elif keyframe is not None:
+        raise ValueError(f"keyframe '{key_name}' not found in model.")
+
+    for i in range(model.nu):
+        if is_position_servo(model, i):
+            joint_id = model.actuator_trnid[i, 0]
+            data.ctrl[i] = data.qpos[model.jnt_qposadr[joint_id]]
+    mujoco.mj_forward(model, data)
+
+
 def main() -> int:
     """Launch MuJoCo simulator."""
     parser = argparse.ArgumentParser(description="Open a MuJoCo XML in the viewer.")
@@ -71,29 +100,11 @@ def main() -> int:
     model = mujoco.MjModel.from_xml_path(xml_path)
     data = mujoco.MjData(model)
 
-    key_name = args.keyframe if args.keyframe is not None else "home"
-    key_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, key_name)
-    if key_id >= 0:
-        mujoco.mj_resetDataKeyframe(model, data, key_id)
-    elif args.keyframe is not None:
-        print(f"Error: keyframe '{key_name}' not found in model.", file=sys.stderr)
+    try:
+        initialize_pose(model, data, args.keyframe)
+    except ValueError as error:
+        print(f"Error: {error}", file=sys.stderr)
         return 2
-
-    # intvelocity shares the position feedback law but takes a setpoint rate.
-    for i in range(model.nu):
-        gain = model.actuator_gainprm[i, 0]
-        if (
-            model.actuator_trntype[i] == mujoco.mjtTrn.mjTRN_JOINT
-            and model.actuator_dyntype[i] != mujoco.mjtDyn.mjDYN_INTEGRATOR
-            and model.actuator_gaintype[i] == mujoco.mjtGain.mjGAIN_FIXED
-            and model.actuator_biastype[i] == mujoco.mjtBias.mjBIAS_AFFINE
-            and gain > 0
-            and model.actuator_biasprm[i, 1] == -gain
-        ):
-            joint_id = model.actuator_trnid[i, 0]
-            data.ctrl[i] = data.qpos[model.jnt_qposadr[joint_id]]
-
-    mujoco.mj_forward(model, data)
 
     if not args.walls:
         wall_names = [
