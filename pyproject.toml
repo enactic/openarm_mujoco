@@ -30,6 +30,14 @@ dependencies = [
     "numpy",
 ]
 
+[project.optional-dependencies]
+ros2 = [
+    "ros-rclpy[fastrtps]",
+    "ros-rosgraph-msgs",
+    "ros-sensor-msgs",
+    "ros-std-msgs",
+]
+
 [project.urls]
 Changelog = "https://github.com/enactic/openarm_mujoco/releases"
 Issues = "https://github.com/enactic/openarm_mujoco/issues"
@@ -37,6 +45,7 @@ Repository = "https://github.com/enactic/openarm_mujoco.git"
 
 [project.scripts]
 openarm-mujoco-launch = "openarm_mujoco.v2.launch:main"
+openarm-mujoco-ros = "openarm_mujoco.v2.ros_bridge:main"
 
 [dependency-groups]
 dev = [
