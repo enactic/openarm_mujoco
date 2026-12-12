@@ -49,10 +49,11 @@ def initialize_pose(model, data, keyframe):
     elif keyframe is not None:
         raise ValueError(f"keyframe '{key_name}' not found in model.")
 
+    # Position servo targets are expressed in actuator length, including gear.
+    mujoco.mj_fwdPosition(model, data)
     for i in range(model.nu):
         if is_position_servo(model, i):
-            joint_id = model.actuator_trnid[i, 0]
-            data.ctrl[i] = data.qpos[model.jnt_qposadr[joint_id]]
+            data.ctrl[i] = data.actuator_length[i]
     mujoco.mj_forward(model, data)
 
 

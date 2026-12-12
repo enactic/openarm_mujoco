@@ -68,6 +68,27 @@ class LaunchTests(unittest.TestCase):
         np.testing.assert_allclose(data.qpos, [0.3])
         np.testing.assert_allclose(data.ctrl, [0.3, -0.2, 0.5])
 
+    def test_position_servo_targets_actuator_length_at_startup(self):
+        self.model = mujoco.MjModel.from_xml_string("""
+            <mujoco>
+              <worldbody><body><joint name="j" type="slide"/>
+                <geom type="sphere" size="0.1" mass="1"/>
+              </body></worldbody>
+              <actuator>
+                <position name="positive_gear" joint="j" kp="10" gear="2"/>
+                <position name="negative_gear" joint="j" kp="10" gear="-3"/>
+              </actuator>
+              <keyframe><key name="offset" qpos="0.25"/></keyframe>
+            </mujoco>
+        """)
+        with patch.object(launch.mujoco.viewer, "launch") as managed:
+            self.assertEqual(self.invoke("--keyframe", "offset"), 0)
+        _, data = managed.call_args.args
+        np.testing.assert_allclose(data.qpos, [0.25])
+        np.testing.assert_allclose(data.actuator_length, [0.5, -0.75])
+        np.testing.assert_allclose(data.ctrl, [0.5, -0.75])
+        np.testing.assert_allclose(data.actuator_force, [0, 0], atol=1e-12)
+
     def test_static_is_paced_without_integrating_or_following_ctrl(self):
         viewer = SimpleNamespace(
             cam=mujoco.MjvCamera(),
