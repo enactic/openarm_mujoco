@@ -1,9 +1,9 @@
 {
-  "default": "cell/task_scenes/demo.xml",
+  "default": "cell/task_scenes/pick_place_cell_scene.xml",
   "scenes": [
     "bimanual/bimanual.xml",
     "cell/cell.xml",
-    "cell/task_scenes/demo.xml",
+    "cell/task_scenes/pick_place_cell_scene.xml",
     "cell/task_scenes/articulated_cell_scene.xml",
     "cell/task_scenes/bottle_cell_scene.xml",
     "cell/task_scenes/move_puck_cell_scene.xml",

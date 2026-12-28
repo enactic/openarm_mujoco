@@ -47,7 +47,7 @@ to run the page. From the repository root, run:
 npm --prefix web run serve
 ```
 
-Open <http://localhost:8080/>. The default Web scene is the Cell task demo.
+Open <http://localhost:8080/>. The default Web scene is the Cell pick-and-place task.
 
 Drive the arms with the keyboard (same bindings and semantics as
 [dora-openarm-keyboard](https://github.com/enactic/dora-openarm-keyboard):

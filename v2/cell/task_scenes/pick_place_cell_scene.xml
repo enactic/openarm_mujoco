@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<mujoco model="openarm_bimanual cell demo">
+<mujoco model="openarm_v20_pick_place_cell">
   <include file="../scene_common.xml" />
   <asset><model name="cell" file="../assembly.xml"/></asset>
 
